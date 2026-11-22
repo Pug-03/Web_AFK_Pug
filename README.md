@@ -48,6 +48,7 @@ and the changelog page all come from the newest entry in that file.
 | `public/models/macbook-pro-14.glb` | The MacBook model, compressed (meshopt, WebP textures, about 1.2 MB) |
 | `src/app/(render)/render` | A hidden page (`noindex`) that draws one frame of the README demo for `scripts/readme-demo.mjs` |
 | `public/img`, `public/video` | App screens copied from the app's `docs/`, and the rendered demo |
+| `public/img/agents` | Agent logos for "Works with your agents": [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT), and Aider's own site icon. Each logo belongs to its owner |
 
 ## The 3D MacBook
 
