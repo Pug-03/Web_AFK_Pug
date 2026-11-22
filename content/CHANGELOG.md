@@ -1,14 +1,15 @@
 # Changelog
 
-## 0.11.0 - 2026-11-21
+## 0.11.0 - 2026-11-23
 
 ### Added
-- **Reply from the menu bar.** An MCP-connected agent can ask a question with `ask_user`. Open **Needs you**, type a reply, and send it back to the same session.
+- **Reply from the menu bar.** An MCP-connected agent can ask a question with `ask_user`. Open **Needs you**, type a reply, and send it back to the same session. A question can offer up to 8 answers: pick one, then press **Send reply**, so a misclick can still be changed.
 - **Go to the exact VS Code terminal.** Install the optional AFK Pug Terminal VS Code extension to focus the existing integrated terminal and window when you click its agent.
 
 ### Fixed
 - Clicking an editor's agent no longer reopens its workspace. If the original terminal cannot be located, AFK Pug brings the already-running editor forward.
 - When a VS Code terminal inherits macOS Terminal's bundle identifier, AFK Pug now follows the integrated terminal's environment.
+- **Activity kept the old language.** After switching language in Settings, earlier Activity entries stayed in the language they were logged in. They now follow the current language.
 
 ## 0.10.4 - 2026-11-19
 
