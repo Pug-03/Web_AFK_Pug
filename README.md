@@ -46,7 +46,8 @@ and the changelog page all come from the newest entry in that file.
 | `src/lib/mac3d/screen.ts` | Draws the MacBook's screen (wallpaper, menu bar, panel) on a canvas used as its texture |
 | `src/components/AskDemo.tsx` | The reply card: pick, then confirm with Send reply |
 | `public/models/macbook-pro-14.glb` | The MacBook model, compressed (meshopt, WebP textures, about 1.2 MB) |
-| `public/img`, `public/video` | Screens and the demo, copied from the app's `docs/` |
+| `src/app/(render)/render` | A hidden page (`noindex`) that draws one frame of the README demo for `scripts/readme-demo.mjs` |
+| `public/img`, `public/video` | App screens copied from the app's `docs/`, and the rendered demo |
 
 ## The 3D MacBook
 
@@ -57,7 +58,23 @@ by `screen.ts`.
 
 If three.js or the model fails to load, the story falls back to `public/img/hero.png`.
 
+## The demo video
+
+The demo on the home page and at the top of the app's README is rendered from the same model, frame by frame, in
+headless Chrome. It needs Google Chrome and ffmpeg with libsvtav1 (Homebrew's ffmpeg has it).
+
+```sh
+pnpm build
+node scripts/readme-demo.mjs en      # and: th
+```
+
+This writes `../AFK Pug/docs/demo-{en,th}.mp4` and `.avif`, plus `public/video/demo-*.mp4` and
+`public/img/{en,th}/demo-poster.jpg`. Options: `--app <path to the app repo>`, `--fps <n>` (default 60).
+
 ## Deploy
 
 `out/` is plain HTML, CSS and JS. Upload it to any static host, or import the folder on Vercel, Netlify or Cloudflare
 Pages with `pnpm build` as the build command and `out` as the output directory.
+
+`out/render/` is only for making the demo video. It is `noindex` and nothing links to it; delete it from `out/` before
+uploading if you don't want it public.

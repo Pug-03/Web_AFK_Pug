@@ -38,7 +38,7 @@ export function Demo({ t }: { t: Dict }) {
             <video
               className="block aspect-video h-auto w-full"
               src={`/video/demo-${t.lang}.mp4`}
-              poster={`/img/${t.lang}/hero.png`}
+              poster={`/img/${t.lang}/demo-poster.jpg`}
               autoPlay
               muted
               loop
