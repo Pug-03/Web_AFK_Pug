@@ -1,0 +1,456 @@
+export type Lang = "en" | "th";
+
+export type Card = { title: string; body: string; more?: string };
+export type Step = { title: string; body: string; img?: string; alt?: string };
+
+const en = {
+  lang: "en" as Lang,
+  base: "",
+  switchLabel: "ไทย",
+  switchHref: "/th/",
+  meta: {
+    title: "AFK Pug: close the lid, your agents keep running",
+    description:
+      "A small Mac menu bar app that keeps your MacBook working with the lid closed while Claude Code, Codex, Cursor and other AI agents work, then lets it sleep when they're done. Free and open source.",
+  },
+  skip: "Skip to content",
+  nav: { features: "Features", agents: "Agents", safety: "Safety", changelog: "Changelog", support: "Support", download: "Download" },
+  hero: {
+    eyebrow: "New",
+    title: ["Close the lid.", "Your agents keep running."],
+    lead: "AFK Pug keeps your MacBook working with the lid closed while your AI agents work, then lets it sleep the moment they're done.",
+    download: "Download for Mac",
+    free: "Free and open source. No account.",
+    support: "Support",
+    star: "Star on GitHub",
+    req: "macOS 14 or later · Apple silicon",
+  },
+  story: {
+    label: "How it works",
+    steps: [
+      { title: "Keep Agent mode on.", body: "Start a task in Claude Code, Codex or any agent you use. AFK Pug sees it begin." },
+      { title: "Close the lid and go.", body: "The screen turns off and the sound mutes. Your agents keep working, on battery or on power." },
+      { title: "Come back to a summary.", body: "How long the lid was closed, how much battery it took, and every job that finished." },
+    ] as Step[],
+    status: ["Watching 2 agents", "Lid closed · still working", "Done · Mac can sleep"],
+  },
+  facts: {
+    title: "Good to know.",
+    items: [
+      { title: "No monitor needed.", body: "No external display, dongle or HDMI dummy. Just close the lid." },
+      { title: "Sleeps when they're done.", body: "Agent mode keeps the Mac awake only while an agent really works." },
+      { title: "Free. Yours to keep.", body: "MIT licensed and open source. No subscription, no account." },
+      { title: "Light on the battery.", body: "Screen off, sound muted and Low Power Mode, all put back when you open the lid." },
+    ] as Card[],
+  },
+  highlights: {
+    title: "The highlights.",
+    pause: "Pause",
+    play: "Play",
+    items: [
+      { title: "See what each one is doing.", body: "The project, your request and the current step, for every agent at once.", img: "working", alt: "AFK Pug watching two agents, with the agent hustle chart and usage limits" },
+      { title: "While you were away.", body: "Lid time, battery used, agent turns and peak heat, waiting for you when you're back.", img: "away", alt: "Summary card: 2h 14m lid closed, 11% battery used, 3 agent turns" },
+      { title: "Waits out a usage limit.", body: "Hit Claude's limit? The Mac stays awake until the reset, so the task can carry on.", img: "limit", alt: "AFK Pug waiting for a Claude usage limit to reset" },
+      { title: "Keeps music playing.", body: "A track that's already on stays on, even with the lid shut.", img: "music", alt: "AFK Pug keeping the Mac awake while music plays" },
+      { title: "Hard limits on battery.", body: "Warns you early, then stops at the floor you choose and lets the Mac sleep.", img: "battery", alt: "AFK Pug stopping at low battery" },
+      { title: "Make it yours.", body: "Black and white by default, or any background and accent color you like.", img: "white", alt: "AFK Pug with a white background and blue accent" },
+    ] as Step[],
+  },
+  ask: {
+    eyebrow: "New in 0.11",
+    title: ["Answer your agent.", "Right from the menu bar."],
+    lead: "When an agent asks you something, the question shows up in AFK Pug. Pick an answer or type your own. It lands in the same chat that asked, so you don't switch windows.",
+    client: "Claude Code",
+    waiting: "Waiting for you",
+    question: "Which database should the new service use?",
+    options: ["Postgres", "SQLite", "Keep the current one"],
+    placeholder: "Or type your own answer",
+    send: "Send reply",
+    sentTitle: "Sent to Claude Code",
+    sentBody: "The agent carries on with your answer.",
+    again: "Try again",
+    pickFirst: "Pick an option or type an answer, then press Send reply.",
+    points: [
+      { title: "Pick, then confirm.", body: "Choosing an option only selects it. Nothing goes out until you press Send reply." },
+      { title: "Back to the right chat.", body: "Each answer returns to the exact session that asked." },
+      { title: "Permissions stay put.", body: "Tool approvals are still made in the agent's own app. AFK Pug never approves for you." },
+    ] as Card[],
+  },
+  agents: {
+    title: "Works with your agents.",
+    lead: "Connect each one with a single button. AFK Pug edits only its own entries and keeps a backup of your first version.",
+    list: [
+      { name: "Claude Code", how: "Hooks or plugin" },
+      { name: "Codex", how: "Native hooks" },
+      { name: "Gemini CLI", how: "Native hooks" },
+      { name: "Cursor", how: "App and cursor-agent" },
+      { name: "Kiro CLI", how: "Native hooks" },
+      { name: "Qwen Code", how: "Native hooks" },
+      { name: "Aider", how: "Process detection" },
+      { name: "OpenCode", how: "Process detection" },
+      { name: "Amp", how: "Process detection" },
+      { name: "Goose", how: "Process detection" },
+    ],
+    anything: "Anything else? Wrap it: ",
+  },
+  explore: {
+    button: "Explore everything AFK Pug does",
+    close: "Close",
+    title: "Everything AFK Pug does.",
+    groups: [
+      {
+        name: "Agents",
+        items: [
+          { title: "Agent mode", body: "Awake only while your AI agents work, then sleeps." },
+          { title: "Needs you badge", body: "A red badge blinks when an agent is waiting for you." },
+          { title: "Agent hustle", body: "Agent time, steps and jobs done over 24 hours or 7 days." },
+          { title: "Usage limits", body: "Claude Code and Codex quota, with a warning at 80% and 95%." },
+          { title: "Click to jump back", body: "Click an agent to return to its terminal tab or window." },
+        ],
+      },
+      {
+        name: "Lid closed",
+        items: [
+          { title: "Screen off", body: "Kept off under the lid, even when Apple silicon tries to light it." },
+          { title: "Mute and Low Power", body: "Sound off and Low Power Mode on battery, restored on open." },
+          { title: "Lock the screen", body: "Nobody can use your Mac while you're away." },
+          { title: "Pause chat apps", body: "Slack, Discord, LINE and others, never during a call." },
+        ],
+      },
+      {
+        name: "Your Mac",
+        items: [
+          { title: "Notifications", body: "On your Mac, and on your phone with the free ntfy app." },
+          { title: "Keep the screen on", body: "While agents work, or 30 minutes or an hour after." },
+          { title: "Starts by itself", body: "When the charger connects, or while chosen apps are open." },
+          { title: "Thai and English", body: "The whole app in either language, or matching macOS." },
+        ],
+      },
+      {
+        name: "For developers",
+        items: [
+          { title: "afkpug run", body: "Keep awake while any command runs. Exit codes pass through." },
+          { title: "URL commands", body: "afkpug://start, stop, toggle and sleep-now for Shortcuts and Raycast." },
+          { title: "MCP server", body: "ask_user, keep_mac_awake, release_mac_awake and afk_status." },
+          { title: "Updates in the app", body: "A daily check, verified against GitHub's checksum and signature." },
+        ],
+      },
+    ],
+  },
+  safety: {
+    title: ["A closed Mac runs warm.", "AFK Pug keeps watch."],
+    cards: [
+      { title: "Battery floor.", body: "Stops at 15% on battery.", more: "It warns you 5 points early, then lets the Mac sleep. Choose any floor from 5% to 50%." },
+      { title: "Heat guard.", body: "Always stops at critical heat.", more: "It turns on Low Power Mode when the Mac gets hot and always stops at critical temperature. This guard can't be turned off." },
+      { title: "Crash-safe.", body: "Normal sleep comes back by itself.", more: "If the app quits or crashes, a launchd watchdog restores normal lid sleep within 30 seconds and resumes any paused apps." },
+      { title: "Narrow permission.", body: "Six commands, nothing more.", more: "The one-time setup allows exactly pmset disablesleep 0|1 and Low Power Mode for the current power source. Remove it any time from Settings." },
+    ] as Card[],
+    more: "More",
+    banner: { title: "Keep it on a hard, ventilated surface.", body: "Don't put the Mac in a bag while it's awake. A closed MacBook sheds heat more slowly." },
+  },
+  privacy: {
+    title: ["Everything stays", "on your Mac."],
+    items: [
+      { title: "No account.", body: "Nothing to sign up for." },
+      { title: "No telemetry.", body: "No analytics, no tracking." },
+      { title: "Two calls, both optional.", body: "A daily update check, and phone alerts to a topic you choose." },
+    ] as Card[],
+  },
+  dev: {
+    title: "Made for the terminal, too.",
+    lead: "Keep the Mac awake for any long command, from scripts, Shortcuts or Raycast.",
+  },
+  cta: {
+    title: "Your agents have been waiting.",
+    lead: "Free and open source. Set up in about two minutes.",
+    guide: "Installation guide",
+  },
+  footer: {
+    links: { download: "Download", changelog: "Changelog", privacy: "Privacy", support: "Support", github: "GitHub" },
+    rights: "MIT License.",
+    thanks: "Made with love for everyone who leaves an agent running and goes to lunch.",
+  },
+  pages: {
+    download: {
+      title: "Download AFK Pug",
+      lead: "Free and open source. It takes about two minutes.",
+      version: "Version",
+      released: "Released",
+      req: "Requirements",
+      reqBody: "Apple M1 or newer · macOS 14 Sonoma or newer. Intel Macs aren't supported. Quit Amphetamine or similar apps first.",
+      steps: [
+        { title: "Download", body: "Click Download for Mac. You get AFK-Pug.zip from the latest GitHub release.", img: "download-light", alt: "GitHub release page with AFK-Pug.zip highlighted" },
+        { title: "Move it to Applications", body: "Open Downloads, unzip if needed, and drag AFK Pug into Applications. Agent hooks look for it there.", img: "drag-light", alt: "Dragging AFK Pug into Applications" },
+        { title: "Open it the first time", body: "macOS stops it because the app isn't signed with a paid Apple Developer ID yet. Press Done, not Move to Trash.", img: "blocked-light", alt: "macOS dialog with Done highlighted" },
+        { title: "Allow it", body: "Open System Settings → Privacy & Security, scroll to Security and press Open Anyway. You do this only once.", img: "anyway-light", alt: "Privacy & Security with Open Anyway highlighted" },
+      ] as Step[],
+      welcome: "Then the welcome window walks you through the rest: choose a language, allow lid-closed mode, and connect your agents.",
+      noButton: "No Open Anyway button?",
+      noButtonBody: "It only shows for about an hour after the blocked attempt, so open the app again. If you trust the download, you can also run:",
+      build: "Build it yourself",
+      buildBody: "Needs Xcode 16 or its command line tools. No Gatekeeper steps needed.",
+      copy: "Copy",
+      copied: "Copied",
+    },
+    support: {
+      title: "Support",
+      lead: "Answers to the common questions. Still stuck? Open an issue on GitHub.",
+      issue: "Open an issue",
+      faq: [
+        { title: "The A icon is missing from the menu bar.", body: "On a MacBook with a notch, macOS hides icons when there isn't room. Quit a few menu bar apps or hold ⌘ and drag other icons out. If AFK Pug isn't running, open it from Applications." },
+        { title: "Is it safe to close the lid?", body: "AFK Pug stops at your battery floor and at critical heat, and a watchdog restores normal sleep if the app crashes. Keep the Mac on a hard, ventilated surface and never in a bag while it's awake." },
+        { title: "Does it work on battery?", body: "Yes. It turns on Low Power Mode and turns the screen off. Turn on Only when plugged in under Settings if you prefer to sleep on battery." },
+        { title: "Codex doesn't show up as working.", body: "Codex runs new hooks only after you trust them. Open Codex and type /hooks. Until then, AFK Pug detects Codex from its process." },
+        { title: "How do I answer an agent from the menu bar?", body: "Turn on Settings → Agents → Let agents keep the Mac awake. Then ask your agent to use AFK Pug's ask_user tool. Click Needs you, pick or type an answer, and press Send reply." },
+        { title: "Does it send my prompts anywhere?", body: "No. Task details stay in ~/.afkpug, readable only by you, and are deleted within about an hour. Phone notifications never include them." },
+        { title: "How do I update or uninstall?", body: "The app checks once a day and shows a card when there's a new version. Press Update and your settings stay. To uninstall, choose Settings → Uninstall AFK Pug…, which removes the hooks, the permission, the watchdog and ~/.afkpug, then delete the app." },
+        { title: "Is AFK Pug really free?", body: "Yes. It's MIT licensed and open source. If it saves you time, a GitHub star or a tip helps keep it going." },
+      ] as Card[],
+    },
+    privacy: {
+      title: "Privacy",
+      lead: "AFK Pug has no account and no telemetry. Here is everything it stores and the only times it goes online.",
+      sections: [
+        { title: "What each agent is doing", body: "Hooks save the folder, your request, the current step and which app and terminal it runs in to ~/.afkpug/tasks, readable only by you. Each file is deleted once the job is listed, or within about an hour. Commands keep their first two words only." },
+        { title: "Phone notifications", body: "Sent only if you enter an ntfy topic, and only to that topic. They never include your requests, folders or commands." },
+        { title: "Update check", body: "Once a day the app asks GitHub for the latest release. Nothing about you is sent. Turn it off under Settings → General → Check for updates." },
+        { title: "Updates", body: "Checked against GitHub's checksum, this app's ID and version, and their code signature before they're installed." },
+        { title: "Usage limits", body: "Claude Code's limits come from its own status line, and Codex's from codex app-server on your Mac. No credentials are read." },
+        { title: "This website", body: "Static pages with no cookies, no analytics and no trackers. Downloads come straight from GitHub." },
+      ] as Card[],
+    },
+    changelog: {
+      title: "Changelog",
+      lead: "Every AFK Pug release: new features, changes and fixes.",
+      all: "All releases on GitHub",
+    },
+  },
+};
+
+export type Dict = typeof en;
+
+const th: Dict = {
+  lang: "th",
+  base: "/th",
+  switchLabel: "English",
+  switchHref: "/",
+  meta: {
+    title: "AFK Pug: พับจอได้ งานไม่หยุด",
+    description:
+      "แอปเล็กๆ บน menu bar ที่ทำให้ MacBook ทำงานต่อได้หลังพับจอ ระหว่างที่ Claude Code, Codex, Cursor และ AI agent อื่นๆ ทำงาน แล้วปล่อยให้เครื่องพักเมื่องานเสร็จ ฟรีและโอเพนซอร์ส",
+  },
+  skip: "ข้ามไปที่เนื้อหา",
+  nav: { features: "ฟีเจอร์", agents: "Agent", safety: "ความปลอดภัย", changelog: "อัปเดต", support: "ช่วยเหลือ", download: "ดาวน์โหลด" },
+  hero: {
+    eyebrow: "ใหม่",
+    title: ["พับจอได้", "งานไม่หยุด"],
+    lead: "AFK Pug ทำให้ MacBook ทำงานต่อได้หลังพับจอ ระหว่างที่ AI agent ทำงาน แล้วปล่อยให้เครื่องพักทันทีที่งานเสร็จ",
+    download: "ดาวน์โหลดสำหรับ Mac",
+    free: "ฟรีและโอเพนซอร์ส ไม่ต้องสมัครบัญชี",
+    support: "สนับสนุน",
+    star: "กดดาวบน GitHub",
+    req: "macOS 14 ขึ้นไป · Apple silicon",
+  },
+  story: {
+    label: "ใช้งานยังไง",
+    steps: [
+      { title: "เปิดโหมด Agent ไว้", body: "สั่งงานใน Claude Code, Codex หรือ agent ที่ใช้อยู่ AFK Pug เห็นตั้งแต่งานเริ่ม" },
+      { title: "พับจอแล้วไปได้เลย", body: "หน้าจอดับ เสียงปิด แต่ agent ยังทำงานต่อ ทั้งตอนใช้แบตและเสียบสายชาร์จ" },
+      { title: "กลับมาเจอสรุปงาน", body: "พับจอไปนานแค่ไหน ใช้แบตไปเท่าไหร่ และงานไหนเสร็จแล้วบ้าง" },
+    ],
+    status: ["กำลังเฝ้า agent 2 ตัว", "พับจออยู่ · ยังทำงานต่อ", "เสร็จแล้ว · เครื่องพักได้"],
+  },
+  facts: {
+    title: "ควรรู้",
+    items: [
+      { title: "ไม่ต้องต่อจอนอก", body: "ไม่ต้องใช้จอนอก dongle หรือ HDMI หลอก แค่พับจอ" },
+      { title: "งานเสร็จ เครื่องก็พัก", body: "โหมด Agent ทำให้เครื่องตื่นเฉพาะตอนที่ agent ทำงานอยู่จริง" },
+      { title: "ฟรี ใช้ได้ตลอด", body: "สัญญาอนุญาต MIT โอเพนซอร์ส ไม่มีค่ารายเดือน ไม่ต้องสมัครบัญชี" },
+      { title: "ประหยัดแบต", body: "ปิดหน้าจอ ปิดเสียง เปิดโหมดพลังงานต่ำ แล้วคืนค่าเดิมเมื่อเปิดจอ" },
+    ],
+  },
+  highlights: {
+    title: "จุดเด่น",
+    pause: "หยุด",
+    play: "เล่น",
+    items: [
+      { title: "รู้ว่าแต่ละตัวทำอะไรอยู่", body: "โปรเจกต์ ข้อความที่สั่ง และขั้นตอนปัจจุบัน ของทุก agent ในที่เดียว", img: "working", alt: "AFK Pug กำลังเฝ้า agent 2 ตัว พร้อมกราฟความขยันและโควตา" },
+      { title: "ระหว่างที่คุณไม่อยู่", body: "เวลาที่พับจอ แบตที่ใช้ จำนวนรอบของ agent และความร้อนสูงสุด รอคุณอยู่ตอนกลับมา", img: "away", alt: "การ์ดสรุป: พับจอ 2 ชม. 14 นาที ใช้แบต 11%" },
+      { title: "รอโควตารีเซ็ต", body: "ติดลิมิตของ Claude? เครื่องตื่นรอจนถึงเวลารีเซ็ต งานจะได้ทำต่อ", img: "limit", alt: "AFK Pug รอโควตา Claude รีเซ็ต" },
+      { title: "ฟังเพลงต่อได้", body: "เพลงที่เปิดอยู่ก่อนพับจอจะเล่นต่อ", img: "music", alt: "AFK Pug ให้เครื่องตื่นระหว่างเล่นเพลง" },
+      { title: "หยุดเมื่อแบตต่ำ", body: "เตือนก่อน แล้วหยุดที่ระดับแบตที่คุณเลือก ให้เครื่องพัก", img: "battery", alt: "AFK Pug หยุดเมื่อแบตต่ำ" },
+      { title: "ปรับหน้าตาเอง", body: "ขาวดำเป็นค่าเริ่มต้น หรือเลือกพื้นหลังและสีเน้นได้ตามใจ", img: "white", alt: "AFK Pug พื้นหลังขาว สีเน้นน้ำเงิน" },
+    ],
+  },
+  ask: {
+    eyebrow: "ใหม่ใน 0.11",
+    title: ["ตอบ agent ได้", "จาก menu bar เลย"],
+    lead: "เมื่อ agent ถามอะไร คำถามจะขึ้นใน AFK Pug เลือกคำตอบหรือพิมพ์เองได้ แล้วคำตอบจะเด้งกลับไปที่แชทที่ถาม ไม่ต้องสลับหน้าต่าง",
+    client: "Claude Code",
+    waiting: "รอคุณอยู่",
+    question: "เซอร์วิสใหม่ควรใช้ฐานข้อมูลอะไร?",
+    options: ["Postgres", "SQLite", "ใช้ตัวเดิม"],
+    placeholder: "หรือพิมพ์คำตอบเอง",
+    send: "ส่งคำตอบ",
+    sentTitle: "ส่งถึง Claude Code แล้ว",
+    sentBody: "agent ทำงานต่อด้วยคำตอบของคุณ",
+    again: "ลองอีกครั้ง",
+    pickFirst: "เลือกตัวเลือกหรือพิมพ์คำตอบ แล้วกดส่งคำตอบ",
+    points: [
+      { title: "เลือกแล้วค่อยยืนยัน", body: "กดตัวเลือกแค่เลือกไว้ ยังไม่ส่งจนกว่าจะกดส่งคำตอบ กดพลาดก็ไม่เป็นไร" },
+      { title: "กลับไปแชทที่ถูกต้อง", body: "คำตอบแต่ละข้อกลับไปที่ session ที่ถามพอดี" },
+      { title: "สิทธิ์ยังกดที่เดิม", body: "การอนุญาตเครื่องมือยังทำใน agent เอง AFK Pug ไม่กดอนุญาตแทนคุณ" },
+    ],
+  },
+  agents: {
+    title: "ใช้กับ agent ของคุณได้",
+    lead: "เชื่อมต่อแต่ละตัวด้วยปุ่มเดียว AFK Pug แก้เฉพาะส่วนของตัวเอง และเก็บสำรองไฟล์เดิมของคุณไว้",
+    list: [
+      { name: "Claude Code", how: "Hook หรือปลั๊กอิน" },
+      { name: "Codex", how: "Hook ในตัว" },
+      { name: "Gemini CLI", how: "Hook ในตัว" },
+      { name: "Cursor", how: "แอปและ cursor-agent" },
+      { name: "Kiro CLI", how: "Hook ในตัว" },
+      { name: "Qwen Code", how: "Hook ในตัว" },
+      { name: "Aider", how: "ตรวจจาก process" },
+      { name: "OpenCode", how: "ตรวจจาก process" },
+      { name: "Amp", how: "ตรวจจาก process" },
+      { name: "Goose", how: "ตรวจจาก process" },
+    ],
+    anything: "ตัวอื่นก็ได้ ครอบด้วย: ",
+  },
+  explore: {
+    button: "ดูทุกอย่างที่ AFK Pug ทำได้",
+    close: "ปิด",
+    title: "ทุกอย่างที่ AFK Pug ทำได้",
+    groups: [
+      {
+        name: "Agent",
+        items: [
+          { title: "โหมด Agent", body: "ตื่นเฉพาะตอนที่ AI agent ทำงาน แล้วพักเครื่อง" },
+          { title: "ป้าย ต้องการคุณ", body: "ป้ายสีแดงกะพริบเมื่อ agent รอคุณอยู่" },
+          { title: "ความขยันของ agent", body: "เวลาทำงาน ขั้นตอน และงานที่เสร็จ ใน 24 ชั่วโมงหรือ 7 วัน" },
+          { title: "โควตาที่เหลือ", body: "โควตา Claude Code และ Codex เตือนที่ 80% และ 95%" },
+          { title: "คลิกเพื่อกลับไป", body: "คลิก agent เพื่อกลับไปที่แท็บ terminal หรือหน้าต่างของมัน" },
+        ],
+      },
+      {
+        name: "ตอนพับจอ",
+        items: [
+          { title: "ปิดหน้าจอ", body: "ดับไว้ตลอดตอนพับจอ แม้ Apple silicon จะพยายามเปิด" },
+          { title: "ปิดเสียง พลังงานต่ำ", body: "ปิดเสียงและเปิดโหมดพลังงานต่ำตอนใช้แบต คืนค่าเมื่อเปิดจอ" },
+          { title: "ล็อกหน้าจอ", body: "ไม่มีใครใช้ Mac ของคุณได้ตอนคุณไม่อยู่" },
+          { title: "พักแอปแชท", body: "Slack, Discord, LINE และอื่นๆ ไม่พักระหว่างโทร" },
+        ],
+      },
+      {
+        name: "Mac ของคุณ",
+        items: [
+          { title: "การแจ้งเตือน", body: "บน Mac และบนมือถือผ่านแอป ntfy ฟรี" },
+          { title: "ไม่ให้จอดับ", body: "ตอน agent ทำงาน หรือต่ออีก 30 นาทีหรือ 1 ชั่วโมง" },
+          { title: "เริ่มเองอัตโนมัติ", body: "เมื่อเสียบสายชาร์จ หรือตอนเปิดแอปที่เลือกไว้" },
+          { title: "ไทยและอังกฤษ", body: "ทั้งแอปเป็นภาษาใดก็ได้ หรือตาม macOS" },
+        ],
+      },
+      {
+        name: "สำหรับนักพัฒนา",
+        items: [
+          { title: "afkpug run", body: "ให้เครื่องตื่นระหว่างรันคำสั่งใดก็ได้ exit code ผ่านตามปกติ" },
+          { title: "คำสั่ง URL", body: "afkpug://start, stop, toggle และ sleep-now สำหรับ Shortcuts และ Raycast" },
+          { title: "MCP server", body: "ask_user, keep_mac_awake, release_mac_awake และ afk_status" },
+          { title: "อัปเดตในแอป", body: "เช็กวันละครั้ง ตรวจ checksum และลายเซ็นจาก GitHub" },
+        ],
+      },
+    ],
+  },
+  safety: {
+    title: ["Mac ที่พับจอจะอุ่นขึ้น", "AFK Pug เฝ้าให้"],
+    cards: [
+      { title: "ระดับแบตขั้นต่ำ", body: "หยุดที่ 15% ตอนใช้แบต", more: "เตือนก่อน 5% แล้วให้เครื่องพัก ตั้งระดับได้ตั้งแต่ 5% ถึง 50%" },
+      { title: "กันร้อน", body: "หยุดเสมอเมื่อร้อนถึงขีดอันตราย", more: "เปิดโหมดพลังงานต่ำเมื่อเครื่องร้อน และหยุดทุกครั้งที่ร้อนถึงขีดอันตราย ตัวนี้ปิดไม่ได้" },
+      { title: "แอปค้างก็ไม่เป็นไร", body: "การพักเครื่องกลับมาเอง", more: "ถ้าแอปปิดหรือค้าง watchdog ของ launchd จะคืนการพักเครื่องตอนพับจอภายใน 30 วินาที และเปิดแอปที่พักไว้ต่อ" },
+      { title: "สิทธิ์แคบที่สุด", body: "แค่ 6 คำสั่ง ไม่มีเพิ่ม", more: "การตั้งค่าครั้งแรกอนุญาตเฉพาะ pmset disablesleep 0|1 และโหมดพลังงานต่ำของแหล่งไฟปัจจุบัน ลบได้ทุกเมื่อในตั้งค่า" },
+    ],
+    more: "เพิ่มเติม",
+    banner: { title: "วางบนพื้นแข็งที่ระบายอากาศได้", body: "อย่าใส่ Mac ไว้ในกระเป๋าตอนเครื่องตื่นอยู่ MacBook ที่พับจอระบายความร้อนได้ช้าลง" },
+  },
+  privacy: {
+    title: ["ทุกอย่างอยู่", "บน Mac ของคุณ"],
+    items: [
+      { title: "ไม่มีบัญชี", body: "ไม่ต้องสมัครอะไรเลย" },
+      { title: "ไม่เก็บสถิติ", body: "ไม่มี analytics ไม่ติดตาม" },
+      { title: "ออนไลน์แค่ 2 กรณี", body: "เช็กอัปเดตวันละครั้ง และแจ้งเตือนมือถือไปยัง topic ที่คุณเลือก" },
+    ],
+  },
+  dev: {
+    title: "ใช้กับ terminal ได้ด้วย",
+    lead: "ให้เครื่องตื่นระหว่างรันคำสั่งยาวๆ จาก script, Shortcuts หรือ Raycast",
+  },
+  cta: {
+    title: "agent ของคุณรออยู่",
+    lead: "ฟรีและโอเพนซอร์ส ติดตั้งเสร็จในราว 2 นาที",
+    guide: "วิธีติดตั้ง",
+  },
+  footer: {
+    links: { download: "ดาวน์โหลด", changelog: "อัปเดต", privacy: "ความเป็นส่วนตัว", support: "ช่วยเหลือ", github: "GitHub" },
+    rights: "สัญญาอนุญาต MIT",
+    thanks: "ทำด้วยใจ ให้ทุกคนที่สั่ง agent ทำงานแล้วไปกินข้าว",
+  },
+  pages: {
+    download: {
+      title: "ดาวน์โหลด AFK Pug",
+      lead: "ฟรีและโอเพนซอร์ส ใช้เวลาราว 2 นาที",
+      version: "เวอร์ชั่น",
+      released: "ออกเมื่อ",
+      req: "สิ่งที่ต้องมี",
+      reqBody: "Apple M1 ขึ้นไป · macOS 14 Sonoma ขึ้นไป ไม่รองรับ Mac รุ่น Intel ปิด Amphetamine หรือแอปคล้ายกันก่อน",
+      steps: [
+        { title: "ดาวน์โหลด", body: "กดดาวน์โหลดสำหรับ Mac จะได้ไฟล์ AFK-Pug.zip จาก release ล่าสุดบน GitHub", img: "download-light", alt: "หน้า release บน GitHub ที่ไฮไลต์ AFK-Pug.zip" },
+        { title: "ย้ายไปไว้ใน Applications", body: "เปิด Downloads แตกไฟล์ถ้ายังไม่แตก แล้วลาก AFK Pug ไปไว้ใน Applications เพราะ hook ของ agent หาแอปจากที่นั่น", img: "drag-light", alt: "ลาก AFK Pug ไปที่ Applications" },
+        { title: "เปิดครั้งแรก", body: "macOS จะบล็อกไว้ เพราะแอปยังไม่ได้เซ็นด้วย Apple Developer ID แบบเสียเงิน กด Done อย่ากด Move to Trash", img: "blocked-light", alt: "หน้าต่าง macOS ที่ไฮไลต์ปุ่ม Done" },
+        { title: "อนุญาต", body: "เปิด System Settings → Privacy & Security เลื่อนลงไปที่ Security แล้วกด Open Anyway ทำแค่ครั้งเดียว", img: "anyway-light", alt: "Privacy & Security ที่ไฮไลต์ Open Anyway" },
+      ],
+      welcome: "จากนั้นหน้าต่างแนะนำจะพาทำส่วนที่เหลือ: เลือกภาษา อนุญาตโหมดพับจอ และเชื่อมต่อ agent",
+      noButton: "ไม่เห็นปุ่ม Open Anyway?",
+      noButtonBody: "ปุ่มจะขึ้นแค่ราว 1 ชั่วโมงหลังถูกบล็อก ลองเปิดแอปอีกครั้ง ถ้าไว้ใจไฟล์ที่โหลดมา รันคำสั่งนี้ก็ได้:",
+      build: "Build เอง",
+      buildBody: "ต้องมี Xcode 16 หรือ command line tools ไม่ต้องทำขั้นตอน Gatekeeper",
+      copy: "คัดลอก",
+      copied: "คัดลอกแล้ว",
+    },
+    support: {
+      title: "ช่วยเหลือ",
+      lead: "คำตอบของคำถามที่พบบ่อย ยังติดอยู่? เปิด issue บน GitHub",
+      issue: "เปิด issue",
+      faq: [
+        { title: "ไม่เห็นไอคอน A บน menu bar", body: "MacBook ที่มีรอยบาก macOS จะซ่อนไอคอนเมื่อที่ไม่พอ ปิดแอปบน menu bar บางตัว หรือกด ⌘ ค้างแล้วลากไอคอนอื่นออก ถ้า AFK Pug ไม่ได้เปิดอยู่ ให้เปิดจาก Applications" },
+        { title: "พับจอแล้วปลอดภัยไหม?", body: "AFK Pug หยุดเมื่อแบตถึงระดับที่ตั้งไว้และเมื่อร้อนถึงขีดอันตราย และ watchdog จะคืนการพักเครื่องถ้าแอปค้าง วาง Mac บนพื้นแข็งที่ระบายอากาศได้ และอย่าใส่กระเป๋าตอนเครื่องตื่น" },
+        { title: "ใช้ตอนไม่เสียบสายชาร์จได้ไหม?", body: "ได้ แอปจะเปิดโหมดพลังงานต่ำและปิดหน้าจอ ถ้าอยากให้พักเครื่องตอนใช้แบต เปิด Only when plugged in ในตั้งค่า" },
+        { title: "Codex ไม่ขึ้นว่ากำลังทำงาน", body: "Codex รัน hook ใหม่หลังคุณกดเชื่อถือแล้วเท่านั้น เปิด Codex แล้วพิมพ์ /hooks ระหว่างนี้ AFK Pug ตรวจ Codex จาก process แทน" },
+        { title: "ตอบ agent จาก menu bar ยังไง?", body: "เปิด ตั้งค่า → Agents → ให้ agent สั่งให้เครื่องตื่น แล้วบอก agent ให้ใช้ ask_user ของ AFK Pug คลิก ต้องการคุณ เลือกหรือพิมพ์คำตอบ แล้วกดส่งคำตอบ" },
+        { title: "ข้อความที่สั่ง agent ถูกส่งไปที่ไหนไหม?", body: "ไม่ รายละเอียดงานอยู่ใน ~/.afkpug อ่านได้เฉพาะคุณ และถูกลบภายในราว 1 ชั่วโมง การแจ้งเตือนมือถือไม่มีข้อมูลเหล่านี้" },
+        { title: "อัปเดตหรือถอนการติดตั้งยังไง?", body: "แอปเช็กวันละครั้ง และขึ้นการ์ดเมื่อมีเวอร์ชั่นใหม่ กด Update ได้เลย การตั้งค่ายังอยู่ครบ ถ้าจะถอน เลือก ตั้งค่า → Uninstall AFK Pug… ซึ่งลบ hook สิทธิ์ watchdog และ ~/.afkpug แล้วลบแอปทิ้ง" },
+        { title: "AFK Pug ฟรีจริงไหม?", body: "ฟรีจริง สัญญาอนุญาต MIT โอเพนซอร์ส ถ้าช่วยประหยัดเวลาคุณได้ กดดาวบน GitHub หรือสนับสนุนเล็กน้อยก็ช่วยได้มาก" },
+      ],
+    },
+    privacy: {
+      title: "ความเป็นส่วนตัว",
+      lead: "AFK Pug ไม่มีบัญชีและไม่เก็บสถิติ นี่คือทุกอย่างที่แอปเก็บ และครั้งเดียวที่แอปออนไลน์",
+      sections: [
+        { title: "สิ่งที่ agent แต่ละตัวทำ", body: "Hook บันทึกโฟลเดอร์ ข้อความที่สั่ง ขั้นตอนปัจจุบัน และแอปกับ terminal ที่รัน ไว้ใน ~/.afkpug/tasks อ่านได้เฉพาะคุณ แต่ละไฟล์ถูกลบเมื่อแสดงผลแล้ว หรือภายในราว 1 ชั่วโมง คำสั่งเก็บแค่ 2 คำแรก" },
+        { title: "แจ้งเตือนมือถือ", body: "ส่งเฉพาะเมื่อคุณใส่ topic ของ ntfy และส่งไปที่ topic นั้นเท่านั้น ไม่มีข้อความที่สั่ง โฟลเดอร์ หรือคำสั่ง" },
+        { title: "เช็กอัปเดต", body: "วันละครั้ง แอปถาม GitHub ว่ามี release ใหม่ไหม ไม่ส่งข้อมูลอะไรของคุณ ปิดได้ที่ ตั้งค่า → ทั่วไป → เช็กอัปเดต" },
+        { title: "การอัปเดต", body: "ตรวจ checksum จาก GitHub, ID และเวอร์ชั่นของแอป และลายเซ็นโค้ด ก่อนติดตั้ง" },
+        { title: "โควตา", body: "โควตาของ Claude Code อ่านจาก status line ของมันเอง และของ Codex จาก codex app-server บน Mac ไม่อ่านข้อมูลล็อกอินใดๆ" },
+        { title: "เว็บไซต์นี้", body: "หน้าเว็บแบบ static ไม่มีคุกกี้ ไม่มี analytics ไม่มีตัวติดตาม ไฟล์ดาวน์โหลดมาจาก GitHub โดยตรง" },
+      ],
+    },
+    changelog: {
+      title: "อัปเดต",
+      lead: "ทุกเวอร์ชั่นของ AFK Pug: ฟีเจอร์ใหม่ การเปลี่ยนแปลง และการแก้ไข (เป็นภาษาอังกฤษ)",
+      all: "ทุก release บน GitHub",
+    },
+  },
+};
+
+export const dicts: Record<Lang, Dict> = { en, th };
