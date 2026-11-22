@@ -42,8 +42,20 @@ and the changelog page all come from the newest entry in that file.
 | `src/lib/site.ts` | Links and settings |
 | `src/views/pages.tsx` | Every page, built from the components |
 | `src/components/LidStory.tsx` | The MacBook that closes and opens as you scroll |
+| `src/lib/mac3d/scene.ts` | Loads the 3D MacBook with three.js and poses the lid and camera |
+| `src/lib/mac3d/screen.ts` | Draws the MacBook's screen (wallpaper, menu bar, panel) on a canvas used as its texture |
 | `src/components/AskDemo.tsx` | The reply card: pick, then confirm with Send reply |
+| `public/models/macbook-pro-14.glb` | The MacBook model, compressed (meshopt, WebP textures, about 1.2 MB) |
 | `public/img`, `public/video` | Screens and the demo, copied from the app's `docs/` |
+
+## The 3D MacBook
+
+The model is [MacBook Pro 14-inch M5](https://sketchfab.com/3d-models/macbook-pro-14-inch-m5-652a992f4f244122ae251f9cbb81da1e) by Apple User on Sketchfab, under the Sketchfab Free
+Standard license. Check that license before you publish: it forbids redistributing the model file, and serving the GLB
+to visitors may count. The built-in wallpaper texture was swapped for a 4 × 4 placeholder because the screen is drawn
+by `screen.ts`.
+
+If three.js or the model fails to load, the story falls back to `public/img/hero.png`.
 
 ## Deploy
 
