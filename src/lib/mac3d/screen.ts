@@ -157,15 +157,31 @@ export function menuBar(c: Ctx, s: ScreenState) {
     c.stroke();
   }
   r -= 44;
-  // the AFK Pug A, with the agent count while they work
-  menuA.x = s.after ? r - 8 : r - 30;
-  if (s.after) {
-    chevron(c, r - 8, 19, 15, "#fff");
-  } else {
-    fill(c, "rgba(255,255,255,0.18)", () => rr(c, r - 44, 8, 44, 22, 6));
-    chevron(c, r - 30, 19, 14, "#fff");
-    text(c, "2", r - 10, 25, font(600, 14), "#fff", "right");
+  // the AFK Pug A: one stroke beside it for each agent working (as in the app), the plain A once they are done
+  const strokes = s.after ? 0 : 2;
+  const size = 19;
+  const k = size / 32;
+  const width = size * (32 + 8 * strokes) / 32;
+  const left = r - width - 2;
+  menuA.x = left + width / 2;
+  if (strokes) fill(c, "rgba(255,255,255,0.18)", () => rr(c, left - 7, 7, width + 14, 24, 6));
+  c.save();
+  c.translate(left, 19 - size / 2);
+  c.scale(k, k);
+  c.strokeStyle = "#fff";
+  c.lineWidth = 4.6;
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(6, 26.5);
+  c.lineTo(16, 5.5);
+  c.lineTo(26, 26.5);
+  for (let i = 1; i <= strokes; i++) {
+    c.moveTo(16 + 8 * i, 5.5);
+    c.lineTo(26 + 8 * i, 26.5);
   }
+  c.stroke();
+  c.restore();
 }
 
 function terminal(c: Ctx, s: ScreenState) {
@@ -368,7 +384,19 @@ export function dock(c: Ctx) {
     }
     if (i === 2) text(c, ">_", ix + size / 2, iy + 39, font(700, 18, true), "#fff", "center");
     if (i === 3) text(c, "</>", ix + size / 2, iy + 39, font(700, 17, true), "#fff", "center");
-    if (i === 6) chevron(c, ix + size / 2, iy + size / 2, 26, "#fff", 3.2);
+    if (i === 6) {
+      // the new app icon: a glowing white A on graphite
+      c.save();
+      c.shadowColor = "rgba(255,255,255,0.85)";
+      c.shadowBlur = 14;
+      chevron(c, ix + size / 2, iy + size / 2, 26, "#fff", 3.6);
+      c.restore();
+      chevron(c, ix + size / 2, iy + size / 2, 26, "#fff", 3.6);
+      c.strokeStyle = "rgba(255,255,255,0.14)";
+      c.lineWidth = 1;
+      rr(c, ix + 0.5, iy + 0.5, size - 1, size - 1, 15);
+      c.stroke();
+    }
     if (i === 2 || i === 6) {
       c.beginPath();
       c.arc(ix + size / 2, y + size + 18, 2.6, 0, Math.PI * 2);
