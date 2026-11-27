@@ -10,11 +10,20 @@ import { Close } from "./Icons";
 /** Floating glass bar. Starts dark over the hero; turns light once you scroll into light sections. */
 export function Nav({ t, version, path = "" }: { t: Dict; version: string; path?: string }) {
   const [scrolled, setScrolled] = useState(false);
+  /** On small screens the bar slides away while you scroll down, so it never sits on the text you read. */
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const home = `${t.base}/`;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 120 && window.innerWidth < 768);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,7 +47,7 @@ export function Nav({ t, version, path = "" }: { t: Dict; version: string; path?
   const switchHref = t.lang === "en" ? `/th${path}` : path || "/";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3">
+    <header className={`fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-transform duration-300 motion-reduce:transition-none ${hidden && !open ? "-translate-y-24" : ""}`}>
       <nav
         aria-label="Main"
         className={`flex w-full max-w-5xl items-center gap-2 rounded-full py-2 pr-2 pl-3 text-white transition-all duration-500 ${
