@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { LidStory } from "@/components/LidStory";
 import { Demo, Facts } from "@/components/Facts";
 import { Highlights } from "@/components/Highlights";
+import { IconGuide } from "@/components/IconGuide";
 import { AskDemo } from "@/components/AskDemo";
 import { Agents } from "@/components/Agents";
 import { Safety } from "@/components/Safety";
@@ -26,6 +27,7 @@ export function HomePage({ t }: { t: Dict }) {
         <LidStory t={t} />
         <Facts t={t} />
         <Demo t={t} />
+        <IconGuide t={t} />
         <Highlights t={t} />
         <AskDemo t={t} />
         <Agents t={t} />

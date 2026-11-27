@@ -85,8 +85,18 @@ const en = {
       { title: "Make it yours.", body: "Black and white by default, or any background and accent color you like.", img: "white", alt: "AFK Pug with a white background and blue accent" },
     ] as Step[],
   },
+  icon: {
+    title: ["Read the A", "in your menu bar."],
+    lead: "AFK Pug has no Dock icon. The A tells you what it is doing, so you can check without opening anything.",
+    items: [
+      { kind: "strokes", title: "One stroke per agent.", body: "A stroke appears beside the A for each agent working, up to three. The Mac stays awake." },
+      { kind: "ring", title: "A ring that empties.", body: "No agents, but kept awake. The ring empties as the timer runs out, then the Mac can sleep." },
+      { kind: "badge", title: "Red and blinking.", body: "An agent is waiting for you, to answer or to allow something. Click it to see which." },
+      { kind: "plain", title: "The plain A.", body: "Nothing is keeping the Mac awake. It sleeps as usual." },
+    ],
+  },
   ask: {
-    eyebrow: "New in 0.11",
+    eyebrow: "New",
     title: ["Answer your agent.", "Right from the menu bar."],
     lead: "When an agent asks you something, the question shows up in AFK Pug. Pick an answer or type your own. It lands in the same chat that asked, so you don't switch windows.",
     client: "Claude Code",
@@ -135,6 +145,7 @@ const en = {
           { title: "Agent hustle", body: "Agent time, steps and jobs done today, and how much happened while you were away." },
           { title: "Usage limits", body: "Claude Code and Codex quota, with a warning at 80% and 95%." },
           { title: "Click to jump back", body: "Click an agent to return to its terminal tab or window." },
+          { title: "Usage bars you can feel", body: "Hover a usage bar and the trackpad taps while the bar glows brighter." },
         ],
       },
       {
@@ -153,6 +164,8 @@ const en = {
           { title: "Keep the screen on", body: "While agents work, or 30 minutes or an hour after." },
           { title: "Starts by itself", body: "When the charger connects, or while chosen apps are open." },
           { title: "Thai and English", body: "The whole app in either language, or matching macOS." },
+          { title: "Drag to pick a time", body: "Press and drag along the duration strip. The highlight flows like a drop of water." },
+          { title: "Report a problem", body: "One button copies your version and setup to paste into a message. Nothing is sent." },
         ],
       },
       {
@@ -340,8 +353,18 @@ const th: Dict = {
       { title: "ปรับหน้าตาเอง", body: "ขาวดำเป็นค่าเริ่มต้น หรือเลือกพื้นหลังและสีเน้นได้ตามใจ", img: "white", alt: "AFK Pug พื้นหลังขาว สีเน้นน้ำเงิน" },
     ],
   },
+  icon: {
+    title: ["อ่านตัว A", "ที่แถบเมนู"],
+    lead: "AFK Pug ไม่มีไอคอนใน Dock ตัว A บอกว่าแอปกำลังทำอะไร ดูได้โดยไม่ต้องเปิดแอป",
+    items: [
+      { kind: "strokes", title: "หนึ่งขีดต่อหนึ่ง Agent", body: "มีขีดข้างตัว A หนึ่งขีดต่อหนึ่ง Agent ที่กำลังทำงาน สูงสุดสามขีด เครื่องยังตื่นอยู่" },
+      { kind: "ring", title: "วงแหวนที่ค่อยๆ หมด", body: "ไม่มี Agent แต่ยังเปิดเครื่องค้างไว้ วงแหวนหมดตามเวลาที่เหลือ แล้วเครื่องจึงหลับได้" },
+      { kind: "badge", title: "แดงและกะพริบ", body: "มี Agent รอคุณ เพื่อตอบคำถามหรืออนุญาตบางอย่าง คลิกเพื่อดูว่าตัวไหน" },
+      { kind: "plain", title: "ตัว A เปล่า", body: "ไม่มีอะไรกันเครื่องหลับ เครื่องหลับตามปกติ" },
+    ],
+  },
   ask: {
-    eyebrow: "ใหม่ใน 0.11",
+    eyebrow: "ใหม่",
     title: ["ตอบ agent ได้", "จาก menu bar เลย"],
     lead: "เมื่อ agent ถามอะไร คำถามจะขึ้นใน AFK Pug เลือกคำตอบหรือพิมพ์เองได้ แล้วคำตอบจะเด้งกลับไปที่แชทที่ถาม ไม่ต้องสลับหน้าต่าง",
     client: "Claude Code",
@@ -390,6 +413,7 @@ const th: Dict = {
           { title: "ความขยันของ agent", body: "เวลาทำงาน ขั้นตอน และงานที่เสร็จของวันนี้ และทำตอนคุณไม่อยู่ไปเท่าไหร่" },
           { title: "โควตาที่เหลือ", body: "โควตา Claude Code และ Codex เตือนที่ 80% และ 95%" },
           { title: "คลิกเพื่อกลับไป", body: "คลิก agent เพื่อกลับไปที่แท็บ terminal หรือหน้าต่างของมัน" },
+          { title: "แท่งโควต้าที่สัมผัสได้", body: "ชี้ที่แท่งโควต้า ทัชแพดจะสั่นเบาๆ และแท่งเรืองแสงสว่างขึ้น" },
         ],
       },
       {
@@ -408,6 +432,8 @@ const th: Dict = {
           { title: "ไม่ให้จอดับ", body: "ตอน agent ทำงาน หรือต่ออีก 30 นาทีหรือ 1 ชั่วโมง" },
           { title: "เริ่มเองอัตโนมัติ", body: "เมื่อเสียบสายชาร์จ หรือตอนเปิดแอปที่เลือกไว้" },
           { title: "ไทยและอังกฤษ", body: "ทั้งแอปเป็นภาษาใดก็ได้ หรือตาม macOS" },
+          { title: "ลากเพื่อเลือกเวลา", body: "กดค้างแล้วลากบนแถบเวลา ไฮไลต์ไหลตามเหมือนหยดน้ำ" },
+          { title: "แจ้งปัญหา", body: "ปุ่มเดียวคัดลอกเวอร์ชันและการตั้งค่าไปวางในข้อความ ไม่มีอะไรถูกส่งออกไป" },
         ],
       },
       {
