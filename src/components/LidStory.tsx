@@ -200,14 +200,10 @@ export function LidStory({ t }: { t: Dict }) {
             className="absolute inset-0 h-full w-full transition-opacity duration-1000"
             style={{ opacity: ready ? 1 : 0 }}
           />
-          {!ready && !failed && (
-            <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
-              <div className="size-10 animate-spin rounded-full border-2 border-white/15 border-t-white/70" />
-            </div>
-          )}
-          {failed && (
+          {/* A still of the app from the first frame, so the page shows the product while the 3D model loads. */}
+          {(!ready || failed) && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/img/${t.lang}/hero.png`} alt="" className="absolute inset-x-0 top-1/2 mx-auto w-[min(90%,900px)] -translate-y-1/2 rounded-3xl" />
+            <img src={`/img/${t.lang}/hero.png`} alt="" fetchPriority="high" className="absolute inset-x-0 top-1/2 mx-auto w-[min(90%,900px)] -translate-y-1/2 rounded-3xl" />
           )}
         </div>
 
