@@ -16,7 +16,6 @@ import { Developers, FinalCta, Privacy } from "@/components/Closing";
 import { GetButtons } from "@/components/Buttons";
 import { CopyButton } from "@/components/CopyButton";
 import { Reveal } from "@/components/Reveal";
-import { Github } from "@/components/Icons";
 
 export function HomePage({ t }: { t: Dict }) {
   const version = latestRelease().version;
@@ -76,7 +75,6 @@ export function DownloadPage({ t }: { t: Dict }) {
   const d = t.pages.download;
   const rel = latestRelease();
   const quarantine = 'xattr -dr com.apple.quarantine "/Applications/AFK Pug.app"';
-  const build = "git clone https://github.com/Pug-03/AFK_Pug.git\ncd AFK_Pug\nscripts/build.sh --install";
   return (
     <>
       <PageNav t={t} path="/download/" />
@@ -128,7 +126,6 @@ export function DownloadPage({ t }: { t: Dict }) {
 
             <div className="mt-14 grid gap-4 sm:grid-cols-2">
               {!site.signed && <Terminal title={d.noButton} body={d.noButtonBody} code={quarantine} t={t} />}
-              <Terminal title={d.build} body={d.buildBody} code={build} t={t} />
             </div>
           </div>
         </section>
@@ -158,12 +155,7 @@ export function SupportPage({ t }: { t: Dict }) {
     <>
       <PageNav t={t} path="/support/" />
       <main>
-        <PageHero title={s.title} lead={s.lead}>
-          <a href={site.issues} className="pill pill-light mt-8" target="_blank" rel="noopener">
-            <Github width={16} height={16} />
-            {s.issue}
-          </a>
-        </PageHero>
+        <PageHero title={s.title} lead={s.lead} />
         <section className="bg-paper py-20">
           <div className="mx-auto max-w-3xl space-y-3 px-6">
             {s.faq.map((q) => (
@@ -213,12 +205,7 @@ export function ChangelogPage({ t }: { t: Dict }) {
     <>
       <PageNav t={t} path="/changelog/" />
       <main>
-        <PageHero title={c.title} lead={c.lead}>
-          <a href={`${site.repo}/releases`} className="pill pill-ghost mt-8" target="_blank" rel="noopener">
-            <Github width={16} height={16} />
-            {c.all}
-          </a>
-        </PageHero>
+        <PageHero title={c.title} lead={c.lead} />
         <section className="bg-paper py-20">
           <div className="mx-auto max-w-4xl px-6">
             <ol className="relative space-y-14 border-l border-black/10 pl-8 sm:pl-12">

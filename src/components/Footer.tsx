@@ -25,11 +25,6 @@ export function Footer({ t }: { t: Dict }) {
               </Link>
             </li>
           ))}
-          <li>
-            <a href={site.repo} className="pill pill-soft !px-3.5 !py-1.5 !text-[13px]" target="_blank" rel="noopener">
-              {l.github}
-            </a>
-          </li>
         </ul>
         <p className="text-xs text-black/40">
           © 2026 AFK Pug · {t.footer.rights}

@@ -28,7 +28,7 @@ export const site = {
   checkout: process.env.NEXT_PUBLIC_CHECKOUT_URL || "",
   price: process.env.NEXT_PUBLIC_PRICE || "$9.99",
   /** Days of free trial in the app. 0: no trial, the download button says Download. */
-  trialDays: Number(process.env.NEXT_PUBLIC_TRIAL_DAYS || 0),
+  trialDays: Number(process.env.NEXT_PUBLIC_TRIAL_DAYS ?? 7),
   /** "1" once releases are signed with a Developer ID and notarized: hides the Open Anyway steps. */
   signed: process.env.NEXT_PUBLIC_SIGNED === "1",
   minimumMacOS: "14",

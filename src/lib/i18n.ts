@@ -11,7 +11,7 @@ const en = {
   meta: {
     title: "AFK Pug: close the lid, your agents keep running",
     description:
-      "A small Mac menu bar app that keeps your MacBook working with the lid closed while Claude Code, Codex, Cursor and other AI agents work, then lets it sleep when they're done. Free and open source.",
+      "A small Mac menu bar app that keeps your MacBook working with the lid closed while Claude Code, Codex, Cursor and other AI agents work, then lets it sleep when they're done. Free trial, then a one-time purchase.",
   },
   skip: "Skip to content",
   nav: { features: "Features", agents: "Agents", safety: "Safety", changelog: "Changelog", support: "Support", download: "Download" },
@@ -20,12 +20,9 @@ const en = {
     title: ["Close the lid.", "Your agents keep running."],
     lead: "AFK Pug keeps your MacBook working with the lid closed while your AI agents work, then lets it sleep the moment they're done.",
     download: "Download for Mac",
-    free: "Free and open source. No account.",
-    support: "Support",
-    star: "Star on GitHub",
     buy: "Buy",
     tryFree: "Try free for {n} days",
-    paidNote: "One-time payment. No account, no subscription.",
+    paidNote: "Free trial, then one payment. No account, no subscription.",
     req: "macOS 14 or later · Apple silicon",
   },
   story: {
@@ -71,7 +68,7 @@ const en = {
     items: [
       { title: "No monitor needed.", body: "No external display, dongle or HDMI dummy. Just close the lid." },
       { title: "Sleeps when they're done.", body: "Agent mode keeps the Mac awake only while an agent really works." },
-      { title: "Free. Yours to keep.", body: "MIT licensed and open source. No subscription, no account." },
+      { title: "Pay once. Yours to keep.", body: "One payment, no subscription, no account. Try it free first." },
       { title: "Light on the battery.", body: "Screen off, sound muted and Low Power Mode, all put back when you open the lid." },
     ] as Card[],
   },
@@ -226,24 +223,24 @@ const en = {
   },
   cta: {
     title: "Your agents have been waiting.",
-    lead: "Free and open source. Set up in about two minutes.",
+    lead: "Try it free. Set up in about two minutes.",
     guide: "Installation guide",
   },
   footer: {
-    links: { download: "Download", changelog: "Changelog", privacy: "Privacy", support: "Support", github: "GitHub" },
-    rights: "MIT License.",
+    links: { download: "Download", changelog: "Changelog", privacy: "Privacy", support: "Support" },
+    rights: "All rights reserved.",
     thanks: "Made with love for everyone who leaves an agent running and goes to lunch.",
   },
   pages: {
     download: {
       title: "Download AFK Pug",
-      lead: "Free and open source. It takes about two minutes.",
+      lead: "Try it free. It takes about two minutes.",
       version: "Version",
       released: "Released",
       req: "Requirements",
       reqBody: "Apple M1 or newer · macOS 14 Sonoma or newer. Intel Macs aren't supported. Quit Amphetamine or similar apps first.",
       steps: [
-        { title: "Download", body: "Click Download for Mac. You get AFK-Pug.zip from the latest GitHub release.", img: "download-light", alt: "GitHub release page with AFK-Pug.zip highlighted" },
+        { title: "Download", body: "Click Download for Mac. You get AFK-Pug.zip.", img: "download-light", alt: "AFK-Pug.zip highlighted in the download page" },
         { title: "Move it to Applications", body: "Open Downloads, unzip if needed, and drag AFK Pug into Applications. Agent hooks look for it there.", img: "drag-light", alt: "Dragging AFK Pug into Applications" },
         { title: "Open it the first time", body: "macOS stops it because the app isn't signed with a paid Apple Developer ID yet. Press Done, not Move to Trash.", img: "blocked-light", alt: "macOS dialog with Done highlighted" },
         { title: "Allow it", body: "Open System Settings → Privacy & Security, scroll to Security and press Open Anyway. You do this only once.", img: "anyway-light", alt: "Privacy & Security with Open Anyway highlighted" },
@@ -251,15 +248,12 @@ const en = {
       welcome: "Then the welcome window walks you through the rest: choose a language, allow lid-closed mode, and connect your agents.",
       noButton: "No Open Anyway button?",
       noButtonBody: "It only shows for about an hour after the blocked attempt, so open the app again. If you trust the download, you can also run:",
-      build: "Build it yourself",
-      buildBody: "Needs Xcode 16 or its command line tools. No Gatekeeper steps needed.",
       copy: "Copy",
       copied: "Copied",
     },
     support: {
       title: "Support",
-      lead: "Answers to the common questions. Still stuck? Open an issue on GitHub.",
-      issue: "Open an issue",
+      lead: "Answers to the common questions.",
       faq: [
         { title: "The A icon is missing from the menu bar.", body: "On a MacBook with a notch, macOS hides icons when there isn't room. Quit a few menu bar apps or hold ⌘ and drag other icons out. If AFK Pug isn't running, open it from Applications." },
         { title: "Is it safe to close the lid?", body: "AFK Pug stops at your battery floor and at critical heat, and a watchdog restores normal sleep if the app crashes. Keep the Mac on a hard, ventilated surface and never in a bag while it's awake." },
@@ -268,7 +262,7 @@ const en = {
         { title: "How do I answer an agent from the menu bar?", body: "Turn on Settings → Agents → Let agents keep the Mac awake. Then ask your agent to use AFK Pug's ask_user tool. Click Needs you, pick or type an answer, and press Send reply." },
         { title: "Does it send my prompts anywhere?", body: "No. Task details stay in ~/.afkpug, readable only by you, and are deleted within about an hour. Phone notifications never include them." },
         { title: "How do I update or uninstall?", body: "The app checks once a day and shows a card when there's a new version. Press Update and your settings stay. To uninstall, choose Settings → Uninstall AFK Pug…, which removes the hooks, the permission, the watchdog and ~/.afkpug, then delete the app." },
-        { title: "Is AFK Pug really free?", body: "Yes. It's MIT licensed and open source. If it saves you time, a GitHub star or a tip helps keep it going." },
+        { title: "How much does it cost?", body: "You can try every feature free first, then it's a one-time purchase. No subscription and no account. One key works on up to 3 of your Macs." },
       ] as Card[],
     },
     privacy: {
@@ -286,7 +280,6 @@ const en = {
     changelog: {
       title: "Changelog",
       lead: "Every AFK Pug release: new features, changes and fixes.",
-      all: "All releases on GitHub",
     },
   },
 };
@@ -301,7 +294,7 @@ const th: Dict = {
   meta: {
     title: "AFK Pug: พับจอได้ งานไม่หยุด",
     description:
-      "แอปเล็กๆ บน menu bar ที่ทำให้ MacBook ทำงานต่อได้หลังพับจอ ระหว่างที่ Claude Code, Codex, Cursor และ AI agent อื่นๆ ทำงาน แล้วปล่อยให้เครื่องพักเมื่องานเสร็จ ฟรีและโอเพนซอร์ส",
+      "แอปเล็กๆ บน menu bar ที่ทำให้ MacBook ทำงานต่อได้หลังพับจอ ระหว่างที่ Claude Code, Codex, Cursor และ AI agent อื่นๆ ทำงาน แล้วปล่อยให้เครื่องพักเมื่องานเสร็จ ลองฟรีก่อน แล้วจ่ายครั้งเดียว",
   },
   skip: "ข้ามไปที่เนื้อหา",
   nav: { features: "ฟีเจอร์", agents: "Agent", safety: "ความปลอดภัย", changelog: "อัปเดต", support: "ช่วยเหลือ", download: "ดาวน์โหลด" },
@@ -310,12 +303,9 @@ const th: Dict = {
     title: ["พับจอได้", "งานไม่หยุด"],
     lead: "AFK Pug ทำให้ MacBook ทำงานต่อได้หลังพับจอ ระหว่างที่ AI agent ทำงาน แล้วปล่อยให้เครื่องพักทันทีที่งานเสร็จ",
     download: "ดาวน์โหลดสำหรับ Mac",
-    free: "ฟรีและโอเพนซอร์ส ไม่ต้องสมัครบัญชี",
-    support: "สนับสนุน",
-    star: "กดดาวบน GitHub",
     buy: "ซื้อ",
     tryFree: "ลองฟรี {n} วัน",
-    paidNote: "จ่ายครั้งเดียว ไม่ต้องสมัครบัญชี ไม่มีค่ารายเดือน",
+    paidNote: "ลองฟรีก่อน แล้วจ่ายครั้งเดียว ไม่ต้องสมัครบัญชี ไม่มีค่ารายเดือน",
     req: "macOS 14 ขึ้นไป · Apple silicon",
   },
   story: {
@@ -361,7 +351,7 @@ const th: Dict = {
     items: [
       { title: "ไม่ต้องต่อจอนอก", body: "ไม่ต้องใช้จอนอก dongle หรือ HDMI หลอก แค่พับจอ" },
       { title: "งานเสร็จ เครื่องก็พัก", body: "โหมด Agent ทำให้เครื่องตื่นเฉพาะตอนที่ agent ทำงานอยู่จริง" },
-      { title: "ฟรี ใช้ได้ตลอด", body: "สัญญาอนุญาต MIT โอเพนซอร์ส ไม่มีค่ารายเดือน ไม่ต้องสมัครบัญชี" },
+      { title: "จ่ายครั้งเดียว ใช้ได้ตลอด", body: "จ่ายครั้งเดียว ไม่มีค่ารายเดือน ไม่ต้องสมัครบัญชี ลองฟรีก่อนได้" },
       { title: "ประหยัดแบต", body: "ปิดหน้าจอ ปิดเสียง เปิดโหมดพลังงานต่ำ แล้วคืนค่าเดิมเมื่อเปิดจอ" },
     ],
   },
@@ -516,24 +506,24 @@ const th: Dict = {
   },
   cta: {
     title: "agent ของคุณรออยู่",
-    lead: "ฟรีและโอเพนซอร์ส ติดตั้งเสร็จในราว 2 นาที",
+    lead: "ลองฟรีก่อน ติดตั้งเสร็จในราว 2 นาที",
     guide: "วิธีติดตั้ง",
   },
   footer: {
-    links: { download: "ดาวน์โหลด", changelog: "อัปเดต", privacy: "ความเป็นส่วนตัว", support: "ช่วยเหลือ", github: "GitHub" },
-    rights: "สัญญาอนุญาต MIT",
+    links: { download: "ดาวน์โหลด", changelog: "อัปเดต", privacy: "ความเป็นส่วนตัว", support: "ช่วยเหลือ" },
+    rights: "สงวนลิขสิทธิ์",
     thanks: "ทำด้วยใจ ให้ทุกคนที่สั่ง agent ทำงานแล้วไปกินข้าว",
   },
   pages: {
     download: {
       title: "ดาวน์โหลด AFK Pug",
-      lead: "ฟรีและโอเพนซอร์ส ใช้เวลาราว 2 นาที",
+      lead: "ลองฟรีก่อน ใช้เวลาราว 2 นาที",
       version: "เวอร์ชั่น",
       released: "ออกเมื่อ",
       req: "สิ่งที่ต้องมี",
       reqBody: "Apple M1 ขึ้นไป · macOS 14 Sonoma ขึ้นไป ไม่รองรับ Mac รุ่น Intel ปิด Amphetamine หรือแอปคล้ายกันก่อน",
       steps: [
-        { title: "ดาวน์โหลด", body: "กดดาวน์โหลดสำหรับ Mac จะได้ไฟล์ AFK-Pug.zip จาก release ล่าสุดบน GitHub", img: "download-light", alt: "หน้า release บน GitHub ที่ไฮไลต์ AFK-Pug.zip" },
+        { title: "ดาวน์โหลด", body: "กดดาวน์โหลดสำหรับ Mac จะได้ไฟล์ AFK-Pug.zip", img: "download-light", alt: "ไฟล์ AFK-Pug.zip ที่ไฮไลต์ในหน้าดาวน์โหลด" },
         { title: "ย้ายไปไว้ใน Applications", body: "เปิด Downloads แตกไฟล์ถ้ายังไม่แตก แล้วลาก AFK Pug ไปไว้ใน Applications เพราะ hook ของ agent หาแอปจากที่นั่น", img: "drag-light", alt: "ลาก AFK Pug ไปที่ Applications" },
         { title: "เปิดครั้งแรก", body: "macOS จะบล็อกไว้ เพราะแอปยังไม่ได้เซ็นด้วย Apple Developer ID แบบเสียเงิน กด Done อย่ากด Move to Trash", img: "blocked-light", alt: "หน้าต่าง macOS ที่ไฮไลต์ปุ่ม Done" },
         { title: "อนุญาต", body: "เปิด System Settings → Privacy & Security เลื่อนลงไปที่ Security แล้วกด Open Anyway ทำแค่ครั้งเดียว", img: "anyway-light", alt: "Privacy & Security ที่ไฮไลต์ Open Anyway" },
@@ -541,15 +531,12 @@ const th: Dict = {
       welcome: "จากนั้นหน้าต่างแนะนำจะพาทำส่วนที่เหลือ: เลือกภาษา อนุญาตโหมดพับจอ และเชื่อมต่อ agent",
       noButton: "ไม่เห็นปุ่ม Open Anyway?",
       noButtonBody: "ปุ่มจะขึ้นแค่ราว 1 ชั่วโมงหลังถูกบล็อก ลองเปิดแอปอีกครั้ง ถ้าไว้ใจไฟล์ที่โหลดมา รันคำสั่งนี้ก็ได้:",
-      build: "Build เอง",
-      buildBody: "ต้องมี Xcode 16 หรือ command line tools ไม่ต้องทำขั้นตอน Gatekeeper",
       copy: "คัดลอก",
       copied: "คัดลอกแล้ว",
     },
     support: {
       title: "ช่วยเหลือ",
-      lead: "คำตอบของคำถามที่พบบ่อย ยังติดอยู่? เปิด issue บน GitHub",
-      issue: "เปิด issue",
+      lead: "คำตอบของคำถามที่พบบ่อย",
       faq: [
         { title: "ไม่เห็นไอคอน A บน menu bar", body: "MacBook ที่มีรอยบาก macOS จะซ่อนไอคอนเมื่อที่ไม่พอ ปิดแอปบน menu bar บางตัว หรือกด ⌘ ค้างแล้วลากไอคอนอื่นออก ถ้า AFK Pug ไม่ได้เปิดอยู่ ให้เปิดจาก Applications" },
         { title: "พับจอแล้วปลอดภัยไหม?", body: "AFK Pug หยุดเมื่อแบตถึงระดับที่ตั้งไว้และเมื่อร้อนถึงขีดอันตราย และ watchdog จะคืนการพักเครื่องถ้าแอปค้าง วาง Mac บนพื้นแข็งที่ระบายอากาศได้ และอย่าใส่กระเป๋าตอนเครื่องตื่น" },
@@ -558,7 +545,7 @@ const th: Dict = {
         { title: "ตอบ agent จาก menu bar ยังไง?", body: "เปิด ตั้งค่า → Agents → ให้ agent สั่งให้เครื่องตื่น แล้วบอก agent ให้ใช้ ask_user ของ AFK Pug คลิก ต้องการคุณ เลือกหรือพิมพ์คำตอบ แล้วกดส่งคำตอบ" },
         { title: "ข้อความที่สั่ง agent ถูกส่งไปที่ไหนไหม?", body: "ไม่ รายละเอียดงานอยู่ใน ~/.afkpug อ่านได้เฉพาะคุณ และถูกลบภายในราว 1 ชั่วโมง การแจ้งเตือนมือถือไม่มีข้อมูลเหล่านี้" },
         { title: "อัปเดตหรือถอนการติดตั้งยังไง?", body: "แอปเช็กวันละครั้ง และขึ้นการ์ดเมื่อมีเวอร์ชั่นใหม่ กด Update ได้เลย การตั้งค่ายังอยู่ครบ ถ้าจะถอน เลือก ตั้งค่า → Uninstall AFK Pug… ซึ่งลบ hook สิทธิ์ watchdog และ ~/.afkpug แล้วลบแอปทิ้ง" },
-        { title: "AFK Pug ฟรีจริงไหม?", body: "ฟรีจริง สัญญาอนุญาต MIT โอเพนซอร์ส ถ้าช่วยประหยัดเวลาคุณได้ กดดาวบน GitHub หรือสนับสนุนเล็กน้อยก็ช่วยได้มาก" },
+        { title: "ราคาเท่าไหร่?", body: "ลองใช้ทุกฟีเจอร์ฟรีก่อน แล้วจ่ายครั้งเดียว ไม่มีค่ารายเดือน ไม่ต้องสมัครบัญชี คีย์เดียวใช้ได้สูงสุด 3 เครื่องของคุณ" },
       ],
     },
     privacy: {
@@ -576,7 +563,6 @@ const th: Dict = {
     changelog: {
       title: "อัปเดต",
       lead: "ทุกเวอร์ชั่นของ AFK Pug: ฟีเจอร์ใหม่ การเปลี่ยนแปลง และการแก้ไข (เป็นภาษาอังกฤษ)",
-      all: "ทุก release บน GitHub",
     },
   },
 };

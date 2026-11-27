@@ -25,7 +25,7 @@ export function Proof({ t, releases }: { t: Dict; releases: number }) {
 }
 
 export function Faq({ t }: { t: Dict }) {
-  const paid = site.checkout ? t.faq.paid.map((q) => ({ ...q, body: q.body.replace("{price}", site.price) })) : [];
+  const paid = t.faq.paid.map((q) => ({ ...q, body: q.body.replace("{price}", site.price) }));
   // The trial answer only makes sense once the app has a trial.
   const shown = [...paid.filter((_, i) => i === 0 || site.trialDays > 0), ...t.faq.items];
   return (
