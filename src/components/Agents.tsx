@@ -49,7 +49,7 @@ export function Agents({ t }: { t: Dict }) {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <h2 className="headline text-4xl sm:text-6xl">{t.agents.title}</h2>
-          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/55">{t.agents.lead}</p>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/65">{t.agents.lead}</p>
         </Reveal>
       </div>
 
@@ -71,7 +71,7 @@ export function Agents({ t }: { t: Dict }) {
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl px-6 text-center">
-        <p className="text-[15px] text-black/55">
+        <p className="text-[15px] text-black/65">
           {t.agents.anything}
           <code className="rounded-md bg-black/[0.06] px-2 py-1 font-mono text-[13px] text-ink">afkpug run -- your-command</code>
         </p>

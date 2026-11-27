@@ -24,7 +24,7 @@ export function Privacy({ t }: { t: Dict }) {
                 <div className="h-full rounded-[26px] bg-white p-8 ring-1 ring-black/5">
                   <Icon width={34} height={34} strokeWidth={1.6} />
                   <p className="mt-8 text-[18px] leading-snug">
-                    <strong className="font-semibold">{it.title}</strong> <span className="text-black/55">{it.body}</span>
+                    <strong className="font-semibold">{it.title}</strong> <span className="text-black/65">{it.body}</span>
                   </p>
                 </div>
               </Reveal>
@@ -55,7 +55,7 @@ export function Developers({ t }: { t: Dict }) {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <h2 className="headline text-4xl sm:text-5xl">{t.dev.title}</h2>
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-black/55">{t.dev.lead}</p>
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-black/65">{t.dev.lead}</p>
         </Reveal>
         <Reveal delay={100}>
           <div className="overflow-hidden rounded-[22px] bg-[#0f1012] text-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
@@ -90,7 +90,7 @@ export function FinalCta({ t }: { t: Dict }) {
         </Reveal>
         <Reveal delay={80}>
           <h2 className="display mt-8 text-[clamp(2.4rem,6vw,4.4rem)]">{t.cta.title}</h2>
-          <p className="mt-4 text-[17px] text-black/55">{t.cta.lead}</p>
+          <p className="mt-4 text-[17px] text-black/65">{t.cta.lead}</p>
         </Reveal>
         <Reveal delay={160} className="mt-9">
           <GetButtons t={t} tone="dark" />

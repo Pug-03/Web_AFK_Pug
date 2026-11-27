@@ -108,7 +108,7 @@ export function AskDemo({ t }: { t: Dict }) {
                       <Check width={22} height={22} />
                     </span>
                     <p className="mt-4 font-semibold">{a.sentTitle}</p>
-                    <p className="mt-1 text-sm text-white/55">{a.sentBody}</p>
+                    <p className="mt-1 text-sm text-white/65">{a.sentBody}</p>
                     <button type="button" onClick={reset} className="pill pill-ghost mt-6 !py-2 !text-sm">
                       {a.again}
                     </button>
@@ -190,7 +190,7 @@ export function AskDemo({ t }: { t: Dict }) {
               <Reveal key={pt.title} delay={i * 80}>
                 <Icon width={28} height={28} />
                 <p className="mt-4 text-[16px] leading-snug">
-                  <strong className="font-semibold">{pt.title}</strong> <span className="text-white/55">{pt.body}</span>
+                  <strong className="font-semibold">{pt.title}</strong> <span className="text-white/65">{pt.body}</span>
                 </p>
               </Reveal>
             );

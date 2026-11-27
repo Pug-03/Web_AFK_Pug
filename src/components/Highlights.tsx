@@ -22,6 +22,7 @@ export function Highlights({ t }: { t: Dict }) {
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const [cycle, setCycle] = useState(0);
+  const [hovered, setHovered] = useState(false);
 
   const leftFor = useCallback((i: number) => {
     const el = track.current;
@@ -104,18 +105,27 @@ export function Highlights({ t }: { t: Dict }) {
   }, []);
 
   useEffect(() => {
-    if (!playing || !visible) return;
+    if (!playing || !visible || hovered) return;
     const id = setTimeout(() => {
       go((index + 1) % items.length);
       setCycle((n) => n + 1);
     }, DURATION);
     return () => clearTimeout(id);
-  }, [playing, visible, index, cycle, go, items.length]);
+  }, [playing, visible, hovered, index, cycle, go, items.length]);
 
   const running = playing && visible;
 
   return (
-    <section className="overflow-hidden bg-paper pb-24 sm:pb-32" aria-roledescription="carousel" aria-label={t.highlights.title}>
+    <section
+      className="overflow-hidden bg-paper pb-24 sm:pb-32"
+      aria-roledescription="carousel"
+      aria-label={t.highlights.title}
+      // A card being read never slides away: autoplay waits while the pointer or focus is inside.
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+    >
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <h2 className="headline text-4xl sm:text-6xl">{t.highlights.title}</h2>
@@ -151,7 +161,7 @@ export function Highlights({ t }: { t: Dict }) {
                   className="text-[19px] leading-snug transition-[opacity,transform] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[21px]"
                   style={{ opacity: on ? 1 : 0.4, transform: on ? "none" : "translateY(10px)", transitionDelay: on ? "250ms" : "0ms" }}
                 >
-                  <strong className="font-semibold">{h.title}</strong> <span className="text-black/55">{h.body}</span>
+                  <strong className="font-semibold">{h.title}</strong> <span className="text-black/65">{h.body}</span>
                 </p>
               </div>
               <div className="relative h-[360px] overflow-hidden bg-gradient-to-br from-[#1b1c22] via-[#0d0d10] to-black sm:h-auto">

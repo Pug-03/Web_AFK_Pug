@@ -18,7 +18,7 @@ export function Facts({ t }: { t: Dict }) {
               <Reveal key={f.title} delay={i * 70}>
                 <Icon width={30} height={30} className="text-ink" />
                 <p className="mt-5 text-[17px] leading-snug">
-                  <strong className="font-semibold">{f.title}</strong> <span className="text-black/55">{f.body}</span>
+                  <strong className="font-semibold">{f.title}</strong> <span className="text-black/65">{f.body}</span>
                 </p>
               </Reveal>
             );

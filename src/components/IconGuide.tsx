@@ -50,7 +50,7 @@ export function IconGuide({ t }: { t: Dict }) {
           <h2 className="headline text-4xl sm:text-6xl">
             {g.title[0]} <span className="text-black/45">{g.title[1]}</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/55">{g.lead}</p>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/65">{g.lead}</p>
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {g.items.map((item, i) => (
@@ -60,7 +60,7 @@ export function IconGuide({ t }: { t: Dict }) {
                   <Picture kind={item.kind} />
                 </div>
                 <p className="mt-4 text-[17px] leading-snug">
-                  <strong className="font-semibold">{item.title}</strong> <span className="text-white/60">{item.body}</span>
+                  <strong className="font-semibold">{item.title}</strong> <span className="text-white/70">{item.body}</span>
                 </p>
               </div>
             </Reveal>

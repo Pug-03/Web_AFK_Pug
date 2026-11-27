@@ -47,7 +47,7 @@ export function Explore({ t }: { t: Dict }) {
                   {g.items.map((it) => (
                     <li key={it.title}>
                       <p className="font-semibold">{it.title}</p>
-                      <p className="text-[15px] text-white/55">{it.body}</p>
+                      <p className="text-[15px] text-white/65">{it.body}</p>
                     </li>
                   ))}
                 </ul>

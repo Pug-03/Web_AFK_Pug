@@ -16,7 +16,7 @@ export function Footer({ t }: { t: Dict }) {
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 text-center">
         <div className="h-px w-full max-w-sm bg-black/10" />
         <Heart width={14} height={14} className="text-warn" />
-        <p className="max-w-md text-[15px] leading-relaxed text-black/55">{t.footer.thanks}</p>
+        <p className="max-w-md text-[15px] leading-relaxed text-black/65">{t.footer.thanks}</p>
         <ul className="flex flex-wrap justify-center gap-2">
           {links.map((x) => (
             <li key={x.href}>
