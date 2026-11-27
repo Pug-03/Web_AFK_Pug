@@ -77,7 +77,7 @@ const en = {
     pause: "Pause",
     play: "Play",
     items: [
-      { title: "See what each one is doing.", body: "The project, your request and the current step, for every agent at once.", img: "working", alt: "AFK Pug watching two agents, with the agent hustle chart and usage limits" },
+      { title: "See what each one is doing.", body: "The project, your request and the current step, for every agent at once.", img: "working", alt: "AFK Pug watching two agents, with the agent hustle card and usage limits" },
       { title: "While you were away.", body: "Lid time, battery used, agent turns and peak heat, waiting for you when you're back.", img: "away", alt: "Summary card: 2h 14m lid closed, 11% battery used, 3 agent turns" },
       { title: "Waits out a usage limit.", body: "Hit Claude's limit? The Mac stays awake until the reset, so the task can carry on.", img: "limit", alt: "AFK Pug waiting for a Claude usage limit to reset" },
       { title: "Keeps music playing.", body: "A track that's already on stays on, even with the lid shut.", img: "music", alt: "AFK Pug keeping the Mac awake while music plays" },
@@ -132,7 +132,7 @@ const en = {
         items: [
           { title: "Agent mode", body: "Awake only while your AI agents work, then sleeps." },
           { title: "Needs you badge", body: "A red badge blinks when an agent is waiting for you." },
-          { title: "Agent hustle", body: "Agent time, steps and jobs done over 24 hours or 7 days." },
+          { title: "Agent hustle", body: "Agent time, steps and jobs done today, and how much happened while you were away." },
           { title: "Usage limits", body: "Claude Code and Codex quota, with a warning at 80% and 95%." },
           { title: "Click to jump back", body: "Click an agent to return to its terminal tab or window." },
         ],
@@ -332,7 +332,7 @@ const th: Dict = {
     pause: "หยุด",
     play: "เล่น",
     items: [
-      { title: "รู้ว่าแต่ละตัวทำอะไรอยู่", body: "โปรเจกต์ ข้อความที่สั่ง และขั้นตอนปัจจุบัน ของทุก agent ในที่เดียว", img: "working", alt: "AFK Pug กำลังเฝ้า agent 2 ตัว พร้อมกราฟความขยันและโควตา" },
+      { title: "รู้ว่าแต่ละตัวทำอะไรอยู่", body: "โปรเจกต์ ข้อความที่สั่ง และขั้นตอนปัจจุบัน ของทุก agent ในที่เดียว", img: "working", alt: "AFK Pug กำลังเฝ้า agent 2 ตัว พร้อมการ์ดความขยันและโควตา" },
       { title: "ระหว่างที่คุณไม่อยู่", body: "เวลาที่พับจอ แบตที่ใช้ จำนวนรอบของ agent และความร้อนสูงสุด รอคุณอยู่ตอนกลับมา", img: "away", alt: "การ์ดสรุป: พับจอ 2 ชม. 14 นาที ใช้แบต 11%" },
       { title: "รอโควตารีเซ็ต", body: "ติดลิมิตของ Claude? เครื่องตื่นรอจนถึงเวลารีเซ็ต งานจะได้ทำต่อ", img: "limit", alt: "AFK Pug รอโควตา Claude รีเซ็ต" },
       { title: "ฟังเพลงต่อได้", body: "เพลงที่เปิดอยู่ก่อนพับจอจะเล่นต่อ", img: "music", alt: "AFK Pug ให้เครื่องตื่นระหว่างเล่นเพลง" },
