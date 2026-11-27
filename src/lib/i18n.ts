@@ -23,6 +23,9 @@ const en = {
     free: "Free and open source. No account.",
     support: "Support",
     star: "Star on GitHub",
+    buy: "Buy",
+    tryFree: "Try free for {n} days",
+    paidNote: "One-time payment. No account, no subscription.",
     req: "macOS 14 or later · Apple silicon",
   },
   story: {
@@ -84,6 +87,25 @@ const en = {
       { title: "Hard limits on battery.", body: "Warns you early, then stops at the floor you choose and lets the Mac sleep.", img: "battery", alt: "AFK Pug stopping at low battery" },
       { title: "Make it yours.", body: "Black and white by default, or any background and accent color you like.", img: "white", alt: "AFK Pug with a white background and blue accent" },
     ] as Step[],
+  },
+  proof: {
+    releases: "releases so far",
+    agents: "agents supported",
+    checks: "automatic checks before every release",
+    languages: "languages, Thai and English",
+  },
+  faq: {
+    title: "Questions before you install.",
+    items: [
+      { title: "Is it safe to give it admin permission?", body: "The one-time setup allows exactly six pmset commands: lid sleep on or off, and Low Power Mode for battery and charger. Fan control is a separate, optional helper that can only run the fans faster than macOS does. Remove both any time in Settings." },
+      { title: "Does it drain the battery?", body: "While the lid is closed the screen is off, sound is muted and Low Power Mode is on. It stops at the battery floor you choose, 15% by default, and lets the Mac sleep." },
+      { title: "Which Macs does it run on?", body: "Apple silicon (M1 or newer) with macOS 14 Sonoma or later. Intel Macs aren't supported." },
+      { title: "How do I remove it?", body: "Settings → Uninstall AFK Pug removes the hooks, the permission and its files, and restores normal sleep. Then delete the app." },
+    ] as Card[],
+    paid: [
+      { title: "What do I pay for?", body: "{price}, once. Updates are included. No account and no subscription." },
+      { title: "Can I try it first?", body: "Yes. Download it and use every feature during the trial, then enter a key." },
+    ] as Card[],
   },
   icon: {
     title: ["Read the A", "in your menu bar."],
@@ -291,6 +313,9 @@ const th: Dict = {
     free: "ฟรีและโอเพนซอร์ส ไม่ต้องสมัครบัญชี",
     support: "สนับสนุน",
     star: "กดดาวบน GitHub",
+    buy: "ซื้อ",
+    tryFree: "ลองฟรี {n} วัน",
+    paidNote: "จ่ายครั้งเดียว ไม่ต้องสมัครบัญชี ไม่มีค่ารายเดือน",
     req: "macOS 14 ขึ้นไป · Apple silicon",
   },
   story: {
@@ -352,6 +377,25 @@ const th: Dict = {
       { title: "หยุดเมื่อแบตต่ำ", body: "เตือนก่อน แล้วหยุดที่ระดับแบตที่คุณเลือก ให้เครื่องพัก", img: "battery", alt: "AFK Pug หยุดเมื่อแบตต่ำ" },
       { title: "ปรับหน้าตาเอง", body: "ขาวดำเป็นค่าเริ่มต้น หรือเลือกพื้นหลังและสีเน้นได้ตามใจ", img: "white", alt: "AFK Pug พื้นหลังขาว สีเน้นน้ำเงิน" },
     ],
+  },
+  proof: {
+    releases: "เวอร์ชันที่ปล่อยแล้ว",
+    agents: "Agent ที่รองรับ",
+    checks: "การตรวจอัตโนมัติก่อนปล่อยทุกครั้ง",
+    languages: "ภาษา ไทยและอังกฤษ",
+  },
+  faq: {
+    title: "คำถามก่อนติดตั้ง",
+    items: [
+      { title: "ให้สิทธิ์ผู้ดูแลระบบปลอดภัยไหม?", body: "การตั้งค่าครั้งเดียวอนุญาตแค่คำสั่ง pmset หกคำสั่ง: เปิดปิดการหลับตอนพับจอ และ Low Power Mode ตอนใช้แบตและเสียบสาย ส่วนคุมพัดลมเป็นตัวช่วยแยกที่เลือกได้ และทำได้แค่ให้พัดลมเร็วกว่าที่ macOS ตั้ง ลบได้ทุกเมื่อในตั้งค่า" },
+      { title: "เปลืองแบตไหม?", body: "ตอนพับจอ หน้าจอดับ เสียงปิด และเปิด Low Power Mode แอปหยุดที่ระดับแบตที่คุณตั้ง ค่าเริ่มต้น 15% แล้วให้เครื่องหลับ" },
+      { title: "ใช้กับ Mac รุ่นไหนได้?", body: "Apple silicon (M1 ขึ้นไป) และ macOS 14 Sonoma ขึ้นไป ไม่รองรับ Mac ที่ใช้ Intel" },
+      { title: "ลบออกยังไง?", body: "ตั้งค่า → ถอนการติดตั้ง AFK Pug จะลบ hook สิทธิ์ และไฟล์ของแอป แล้วคืนการหลับตามปกติ จากนั้นลบแอปทิ้ง" },
+    ] as Card[],
+    paid: [
+      { title: "จ่ายค่าอะไร?", body: "{price} จ่ายครั้งเดียว อัปเดตฟรี ไม่ต้องสมัครบัญชี ไม่มีค่ารายเดือน" },
+      { title: "ลองก่อนได้ไหม?", body: "ได้ ดาวน์โหลดแล้วใช้ได้ทุกฟีเจอร์ระหว่างช่วงทดลอง แล้วค่อยใส่คีย์" },
+    ] as Card[],
   },
   icon: {
     title: ["อ่านตัว A", "ที่แถบเมนู"],

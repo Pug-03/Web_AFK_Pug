@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Dict } from "@/lib/i18n";
-import { GetButtons } from "./Buttons";
+import { GetButtons, priceNote } from "./Buttons";
 import { Reveal } from "./Reveal";
 import { Arrow } from "./Icons";
 
@@ -35,7 +35,7 @@ export function Hero({ t, version }: { t: Dict; version: string }) {
         <Reveal delay={240} className="mt-10">
           <GetButtons t={t} tone="light" />
           <p className="mt-4 text-[13px] text-white/40">
-            {t.hero.free} · {t.hero.req}
+            {priceNote(t)} · {t.hero.req}
           </p>
         </Reveal>
       </div>

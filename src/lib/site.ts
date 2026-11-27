@@ -21,5 +21,15 @@ export const site = {
   supportUrl: process.env.NEXT_PUBLIC_SUPPORT_URL || "",
   /** Shown on the support button, e.g. "$5". Only used when supportUrl is set. */
   supportPrice: process.env.NEXT_PUBLIC_SUPPORT_PRICE || "$5",
+  /**
+   * Checkout page for the paid app (Lemon Squeezy...). While it is empty the site stays as it is
+   * today: a free download and Star on GitHub, with no price anywhere.
+   */
+  checkout: process.env.NEXT_PUBLIC_CHECKOUT_URL || "",
+  price: process.env.NEXT_PUBLIC_PRICE || "$9.99",
+  /** Days of free trial in the app. 0: no trial, the download button says Download. */
+  trialDays: Number(process.env.NEXT_PUBLIC_TRIAL_DAYS || 0),
+  /** "1" once releases are signed with a Developer ID and notarized: hides the Open Anyway steps. */
+  signed: process.env.NEXT_PUBLIC_SIGNED === "1",
   minimumMacOS: "14",
 };

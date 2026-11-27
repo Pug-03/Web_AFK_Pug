@@ -8,6 +8,7 @@ import { LidStory } from "@/components/LidStory";
 import { Demo, Facts } from "@/components/Facts";
 import { Highlights } from "@/components/Highlights";
 import { IconGuide } from "@/components/IconGuide";
+import { Faq, Proof } from "@/components/Faq";
 import { AskDemo } from "@/components/AskDemo";
 import { Agents } from "@/components/Agents";
 import { Safety } from "@/components/Safety";
@@ -26,13 +27,15 @@ export function HomePage({ t }: { t: Dict }) {
         <Hero t={t} version={version} />
         <LidStory t={t} />
         <Facts t={t} />
+        <Proof t={t} releases={releases().length} />
         <Demo t={t} />
         <IconGuide t={t} />
         <Highlights t={t} />
-        <AskDemo t={t} />
         <Agents t={t} />
         <Safety t={t} />
+        <Faq t={t} />
         <Privacy t={t} />
+        <AskDemo t={t} />
         <Developers t={t} />
         <FinalCta t={t} />
       </main>
@@ -80,7 +83,7 @@ export function DownloadPage({ t }: { t: Dict }) {
       <main>
         <PageHero title={d.title} lead={d.lead}>
           <GetButtons t={t} className="mt-9" />
-          <dl className="mx-auto mt-8 flex max-w-md justify-center gap-8 text-sm text-white/55">
+          <dl className="mx-auto mt-8 flex max-w-md justify-center gap-8 text-sm text-white/65">
             <div>
               <dt className="text-white/35">{d.version}</dt>
               <dd className="mt-0.5 font-semibold text-white">{rel.version}</dd>
@@ -105,7 +108,7 @@ export function DownloadPage({ t }: { t: Dict }) {
               </div>
             </Reveal>
             <ol className="mt-10 space-y-6">
-              {d.steps.map((s, i) => (
+              {(site.signed ? d.steps.slice(0, 2) : d.steps).map((s, i) => (
                 <Reveal as="li" key={s.title}>
                   <div className="grid items-center gap-6 rounded-[28px] bg-white p-6 ring-1 ring-black/5 sm:grid-cols-[1fr_1.2fr] sm:p-8">
                     <div>
@@ -124,7 +127,7 @@ export function DownloadPage({ t }: { t: Dict }) {
             </Reveal>
 
             <div className="mt-14 grid gap-4 sm:grid-cols-2">
-              <Terminal title={d.noButton} body={d.noButtonBody} code={quarantine} t={t} />
+              {!site.signed && <Terminal title={d.noButton} body={d.noButtonBody} code={quarantine} t={t} />}
               <Terminal title={d.build} body={d.buildBody} code={build} t={t} />
             </div>
           </div>
