@@ -10,7 +10,7 @@ import type { MacScene, Pose } from "@/lib/mac3d/scene";
  * Storyline: agents work, click the A, close the lid, jobs finish under it, open on the summary,
  * start a 2-hour timer, end card.
  */
-export const DEMO = { width: 1280, height: 720, duration: 13.5 };
+export const DEMO = { width: 1280, height: 720, duration: 19 };
 
 const CAPTIONS = {
   en: {
@@ -23,6 +23,11 @@ const CAPTIONS = {
     timer: "No agent? Pick a time and press Go AFK",
     tag: "Close the lid. Your agents keep running.",
     note: "Real MacBook model, real app screens",
+    iconTitle: "Read the A in the menu bar",
+    iconOne: "One stroke for each agent working, up to three",
+    iconRing: "No agents, kept awake: the ring empties as the timer runs out",
+    iconRed: "Red and blinking: an agent is waiting for you",
+    iconLabels: ["1 agent", "2 agents", "3 agents"],
   },
   th: {
     start: "Agent กำลังทำงาน",
@@ -34,6 +39,11 @@ const CAPTIONS = {
     timer: "ไม่มี Agent ก็เลือกเวลาแล้วกดเริ่ม AFK",
     tag: "พับจอได้เลย Agent ยังทำงานต่อ",
     note: "โมเดล MacBook จริง และหน้าจอจริงของแอป",
+    iconTitle: "อ่านตัว A ที่แถบเมนู",
+    iconOne: "ขีดข้างตัว A หนึ่งขีดต่อหนึ่ง Agent ที่กำลังทำงาน สูงสุดสามขีด",
+    iconRing: "ไม่มี Agent แต่ยังเปิดค้างไว้: วงแหวนค่อยๆ หมดตามเวลาที่เหลือ",
+    iconRed: "แดงและกะพริบ: มี Agent รอคุณตอบ",
+    iconLabels: ["1 Agent", "2 Agent", "3 Agent"],
   },
 };
 const TERMINAL = ['$ claude "fix the failing payment tests"', "> Reading src/checkout.ts", "> Editing 4 files", "> Running the tests…", "✓ 128 passed"];
@@ -282,10 +292,29 @@ export function DemoRender() {
         status.querySelector("[data-done]")!.textContent = c.done(done);
         status.querySelectorAll<HTMLElement>("i").forEach((dot, i) => (dot.style.background = i < done ? "#62d98e" : "rgba(255,255,255,0.2)"));
         status.querySelector<HTMLElement>("[data-live]")!.style.opacity = String(0.55 + 0.45 * Math.sin(time * 5));
-        const end = span(time, 11.9, 12.5);
+        const end = span(time, 17.7, 18.3);
         const card = o.querySelector<HTMLElement>("[data-end]")!;
         card.style.opacity = String(end);
         card.querySelector<HTMLElement>("img")!.style.transform = `scale(${lerp(0.94, 1, end)})`;
+
+        // the menu bar icon explained: each part appears in turn, the strokes draw in
+        const ex = o.querySelector<HTMLElement>("[data-icons]")!;
+        ex.style.opacity = String(win(time, 12.2, 17.9, 0.4));
+        ex.querySelectorAll<HTMLElement>("[data-part]").forEach((part, i) => {
+          const at = 12.7 + i * 1.6;
+          const k = span(time, at, at + 0.5);
+          part.style.opacity = String(k);
+          part.style.transform = `translateY(${lerp(18, 0, k)}px)`;
+        });
+        ex.querySelectorAll<SVGPathElement>("[data-stroke]").forEach((line) => {
+          const n = Number(line.dataset.stroke);
+          const k = span(time, 13.0 + n * 0.45, 13.4 + n * 0.45);
+          line.style.opacity = String(k);
+        });
+        const ring = ex.querySelector<SVGCircleElement>("[data-ring]");
+        if (ring) ring.style.strokeDashoffset = String(lerp(0, 1, clamp((time - 14.5) / 2.4)) * 75.4);
+        const badge = ex.querySelector<HTMLElement>("[data-badge]");
+        if (badge) badge.style.opacity = String(Math.sin(time * 5) > 0 ? 1 : 0.55);
       };
 
       (window as unknown as { __frame: (t: number) => void }).__frame = frame;
@@ -312,6 +341,42 @@ export function DemoRender() {
         </div>
         <div data-cap className="absolute bottom-[34px] left-1/2 rounded-full bg-[#0a0a0e] px-[22px] py-[10px] text-[26px] font-semibold tracking-[-0.01em] whitespace-nowrap shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]" />
         <div className="absolute right-[26px] bottom-[18px] text-[13px] text-white/35">{c.note}</div>
+        <div data-icons className="absolute inset-0 flex flex-col items-center justify-center gap-[34px] bg-[#07070a]" style={{ opacity: 0 }}>
+          <b className="text-[44px] font-bold tracking-[-0.02em]">{c.iconTitle}</b>
+          <div className="flex items-start gap-[56px]">
+            <div data-part className="flex w-[380px] flex-col items-center gap-[18px]" style={{ opacity: 0 }}>
+              <div className="flex items-end gap-[26px]">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="flex flex-col items-center gap-[8px]">
+                    <svg width={(32 + 8 * n) * 2.6} height={32 * 2.6} viewBox={`0 0 ${32 + 8 * n} 32`} fill="none" stroke="#f5f5f7" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M6 26.5 16 5.5 26 26.5" />
+                      {Array.from({ length: n }, (_, j) => (
+                        <path key={j} data-stroke={j + 1} d={`M${16 + 8 * (j + 1)} 5.5 ${26 + 8 * (j + 1)} 26.5`} style={{ opacity: 0 }} />
+                      ))}
+                    </svg>
+                    <span className="text-[15px] text-white/55">{c.iconLabels[n - 1]}</span>
+                  </div>
+                ))}
+              </div>
+              <span className="text-center text-[22px] leading-snug font-semibold">{c.iconOne}</span>
+            </div>
+            <div data-part className="flex w-[300px] flex-col items-center gap-[18px]" style={{ opacity: 0 }}>
+              <svg width="112" height="112" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,0.22)" strokeWidth="2.2" />
+                <circle data-ring cx="18" cy="18" r="12" transform="rotate(-90 18 18)" stroke="#f5f5f7" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="75.4" style={{ strokeDashoffset: 0 }} />
+                <path d="M12.6 24.2 18 12.8 23.4 24.2" stroke="#f5f5f7" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="text-center text-[22px] leading-snug font-semibold">{c.iconRing}</span>
+            </div>
+            <div data-part className="flex w-[300px] flex-col items-center gap-[18px]" style={{ opacity: 0 }}>
+              <div data-badge className="flex h-[84px] items-center gap-[12px] rounded-[16px] bg-[#e5141f] px-[22px] text-[40px] font-semibold text-white">
+                <svg width="42" height="42" viewBox="0 0 32 32" fill="none" stroke="#fff" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 26.5 16 5.5 26 26.5" /></svg>
+                2
+              </div>
+              <span className="text-center text-[22px] leading-snug font-semibold">{c.iconRed}</span>
+            </div>
+          </div>
+        </div>
         <div data-end className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[#07070a]" style={{ opacity: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/icon.png" alt="" width={128} height={128} />
