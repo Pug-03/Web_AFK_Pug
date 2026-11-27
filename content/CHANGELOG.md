@@ -1,5 +1,141 @@
 # Changelog
 
+## Unreleased
+
+## 0.14.6 - 2026-11-27
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Added
+- **Drag along the duration strip** (30m … ∞) to pick a time. The highlight follows the pointer like a drop of water: it stretches with speed, overshoots and settles with a bounce, and the trackpad taps on each step. With a countdown running, releasing asks before restarting it, as a click does.
+- **Hovering a usage bar** (5-hour, Weekly) taps the trackpad and brightens its glow.
+- Switches and colour swatches glow under the pointer.
+
+## 0.14.5 - 2026-11-27
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Added
+- **Cards and buttons glow when the pointer is over them.** A brighter hairline and a soft glow in your accent colour.
+- **Settings → General → Report a problem.** Copies your version, macOS, Mac model and setup state to the clipboard, to paste into a message. Nothing is sent.
+
+## 0.14.4 - 2026-11-27
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Changed
+- **The Agent hustle card has no chart.** It shows today's agent time, steps, jobs done, time while you were away and time spent waiting for you. The 24h / 7d bars, their legend and the sleeping pug on an empty chart are gone.
+
+### Fixed
+- **The window no longer jumps when a card opens or closes near the bottom of the screen.** Home used to swap between a plain view and a scroll view at the screen edge, which replaced it in the middle of the animation. It now stays in one scroll view.
+
+## 0.14.3 - 2026-11-27
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Changed
+- **A new app icon.** The same open A, now glowing white on a graphite tile lit from the top, so it sits with the macOS 26 icons in the Dock and Finder. The menu bar icon is unchanged.
+
+## 0.14.2 - 2026-11-27
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Added
+- **Hide one agent from the Usage limits card.** An eye button beside each agent turns its limits off, so you can watch only Claude Code. It's the same switch as in Settings → Agents, which brings it back.
+- **A reading older than 15 minutes says so** ("Last read 20m ago", in the warning color), instead of looking as fresh as a new one.
+
+### Changed
+- **An Agent's CPU in the This Mac card is a share of the whole Mac**, like the graph above it. It was counted per core, so a busy Agent could read 363%.
+- **The "Needs you" badge in the menu bar is 20 pt tall** (it was 18), closer to the size of the input-language box beside it.
+- The Codex usage row in Settings has the same gauge icon as the Claude Code row.
+
+### Fixed
+- **The window no longer bounces when a card opens at the bottom of the screen.** It grew past the screen, then snapped back mid-animation, so it dipped and jumped. It now stops at the screen edge and scrolls.
+
+## 0.14.1 - 2026-11-26
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Changed
+- **A fresh install starts in English.** Before, it followed the Mac's language. Pick Thai in the welcome or in Settings → General; Auto is still there. Installs that already chose a language keep it.
+- **The welcome shows the new menu bar icon** and says a stroke appears beside the A for each Agent.
+- **The duration strip and the folded "Keep awake for a set time" row have no outline.** They sit on the page like the rows in Settings. On macOS 26 and later the glass card had drawn a bright rim around them.
+
+## 0.14.0 - 2026-11-25
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Changed
+- **A new menu bar icon.** While Agents work, a stroke appears beside the A for each one, up to three. Kept awake without Agents, the A sits in a ring: a Go AFK timer empties it as time runs out, and Go AFK with no end keeps it full. The crossbar is gone, so the A no longer looks like the input-language menu.
+- **The status beside the A shows only the time left.** The number of Agents is shown by the strokes instead.
+
+## 0.13.1 - 2026-11-25
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Fixed
+- **Switches take a new accent color right away.** Before, they kept the old color until Settings was opened again.
+- **The This Mac card opens smoothly.** The window grows with the card instead of jumping to its new height.
+- **The fan speed in the bottom bar moves with the rest of the bar** while the page slides to Settings or a card opens.
+
+## 0.13.0 - 2026-11-25
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+> After updating, fan control asks for your password once more (the fan helper was updated).
+
+### Added
+- **This Mac card.** CPU, memory, storage, battery and network on the home screen, as live graphs or plain bars, with what each Agent costs the Mac. Pick what it shows in Settings → Mac health.
+- **Overload warning.** A notification when the Mac stays overloaded (CPU 90% or memory 92% for 90 s) or has less than 5 GB free. At most every 30 minutes; can be turned off.
+- **Git status under each Agent** (off by default): the branch and unpushed commits, read from the local repository only.
+- **Pick your own shortcut** in Settings → General.
+- A sleeping pug in the empty Agent chart.
+
+### Changed
+- **Appearance is white, black or match Mac**, with six accent presets. Navy, Forest, Plum and the color pads are gone. A saved custom background becomes black.
+- Settings rows sit on the page, without a card around each section.
+- Each Agent in Settings says when it was last active, or that no activity was seen yet, instead of only "Connected".
+- In Thai, the × buttons say what they do ("ข้ามเวอร์ชันนี้", "ปิดสรุปนี้") instead of "ปิด".
+
+### Fixed
+- **A fast trackpad scroll in Settings could jump to the top or bottom** while an Agent started or finished.
+- **Serious heat for 20 minutes with the lid closed now lets the Mac sleep**, not only critical heat.
+- A hand-set fan speed goes back to automatic after a minute of warming, and the fan helper refuses speeds below what macOS ran.
+- Fan changes run in order, so the fans can't stay manual while the app shows automatic.
+- The watchdog restores everything when the app hangs, and stops running after the app is deleted.
+- Animations no longer stall every 10 s while Agents are held.
+- File errors read in the app's language with the file's name, and the Appearance rows switch language with the rest of Settings.
+
+## 0.12.0 - 2026-11-23
+
+Apple Silicon (M1 or newer) only, macOS 14 or later.
+
+### Added
+- **Allow or deny Claude Code from the menu bar.** Turn on **Answer permission prompts in AFK Pug** in Settings → Agents. A permission prompt shows the command, file or web address with **Allow**, **Deny** and **Answer in terminal**. Allow takes a second click at least half a second after the first, so a double tap can't allow anything. When the card can't show everything the tool would do (a file's contents, an MCP tool's arguments, a command over 2,000 characters) there's no Allow: answer in the terminal. Without an answer in 5 minutes, or with the app closed, Claude Code asks in the terminal as usual.
+- **Fan speed.** The fan's speed shows at the bottom of the app and in Settings → Fans. After a one-time permission you can set it by hand, but only faster than macOS runs it. The slider starts at that speed. The fans go back to automatic when the Mac gets hot, when AFK Pug quits, or, if it crashes, through the watchdog.
+- **Open the app again to see the panel.** If the menu bar icon is hidden behind the notch, open AFK Pug from Applications: the panel opens in a window.
+- **Undo.** Picking a new time while AFK runs asks first and can be undone for 5 seconds; so can the × that stops watching an Agent.
+- A one-second HUD when AFK is turned on or off from another app (the shortcut or `afkpug://toggle`).
+- The question card counts down the time left to reply, and its reply field is ready to type in.
+- ⌘, opens Settings and ⌘Q quits from the panel.
+
+### Changed
+- **The shortcut is now ⌃⌥⌘A.** ⌥⌘A is Finder's Deselect All. Settings says so if another app already uses it.
+- **Codex usage limits are off by default.** Reading them asks OpenAI with your Codex account, so it's now a switch in Settings → Agents, and never runs with the lid closed.
+- The menu bar A no longer breathes while Agents work (that used 35% CPU or more); it draws in once and stays still. "Needs you" blinks three times, then stays lit.
+- The panel opens with a quick fade, folds the timer into one row while Agents work, and shows a scroll bar when it's taller than the screen.
+- Switches look like macOS switches. Text uses six sizes. Haptics only come from sliders. The chart grows in once a day.
+- The header says "Waiting for you" while an Agent needs you, and "Waiting for the limit to reset · 19:31" during a usage-limit wait.
+- A fresh install starts in the Mac's language. Password dialogs, uninstall messages and usage labels follow the app's language.
+- Light themes use a clearer amber for waiting text.
+
+### Fixed
+- **Lid closed didn't turn on Low Power Mode** on Macs set up with an older version, for admin accounts. Set up lid-closed mode again once when the app asks.
+- **An unanswered permission prompt kept the Mac awake for up to 6 hours.** It now sleeps after about 15 minutes, as promised.
+- **Turning off Claude Code usage could break your own status line** if it used `if … else … fi`.
+- An update without a checksum is refused instead of installed unchecked.
+- Folding the usage card no longer cuts off the bottom of the panel for a moment; dragging the colour pad no longer re-colours the whole app on every move.
+
 ## 0.11.0 - 2026-11-23
 
 ### Added
